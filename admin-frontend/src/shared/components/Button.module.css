@@ -1,0 +1,122 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--admin-control-height);
+  padding: 0 14px;
+  font-size: var(--admin-text-base);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    background-color 110ms ease,
+    border-color 110ms ease,
+    color 110ms ease,
+    transform 80ms ease;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.size-sm {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: var(--admin-text-sm);
+}
+
+.size-md {
+  min-height: var(--admin-control-height);
+  padding: 0 14px;
+  font-size: var(--admin-text-base);
+}
+
+.size-lg {
+  min-height: var(--admin-control-height-lg);
+  padding: 0 18px;
+  font-size: var(--admin-text-md);
+}
+
+/* Variants */
+.variant-primary {
+  background-color: var(--admin-accent);
+  color: #FFFFFF;
+  box-shadow: var(--admin-shadow-xs);
+}
+
+.variant-primary:hover:not(:disabled) {
+  background-color: var(--admin-accent-hover);
+}
+
+.variant-primary:active:not(:disabled) {
+  background-color: var(--admin-accent-active);
+}
+
+.variant-secondary {
+  background-color: var(--admin-surface);
+  color: var(--admin-ink);
+  border-color: var(--admin-border-strong);
+  box-shadow: var(--admin-shadow-xs);
+}
+
+.variant-secondary:hover:not(:disabled) {
+  background-color: var(--admin-surface-subtle);
+  border-color: #94A3B8;
+}
+
+.variant-ghost {
+  background-color: transparent;
+  color: var(--admin-ink-secondary);
+}
+
+.variant-ghost:hover:not(:disabled) {
+  background-color: rgba(15, 23, 42, 0.05);
+  color: var(--admin-ink);
+}
+
+.variant-danger {
+  background-color: var(--admin-danger);
+  color: #FFFFFF;
+}
+
+.variant-danger:hover:not(:disabled) {
+  background-color: #9F1239;
+}
+
+.variant-danger-outline {
+  background-color: var(--admin-danger-bg);
+  color: var(--admin-danger);
+  border-color: var(--admin-danger-border);
+}
+
+.variant-danger-outline:hover:not(:disabled) {
+  background-color: #FFE4E6;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: admin-spin 650ms linear infinite;
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

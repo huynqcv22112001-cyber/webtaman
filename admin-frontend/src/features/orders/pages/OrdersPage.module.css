@@ -1,0 +1,134 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.filterCard {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-xs);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tabRow {
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.controlsRow {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) minmax(180px, 1fr) minmax(160px, 0.9fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--admin-ink-subtle);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-left: 36px;
+}
+
+.codeLink {
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--admin-info);
+}
+
+.codeLink:hover {
+  text-decoration: underline;
+}
+
+.customerCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.customerName {
+  font-weight: 600;
+  color: var(--admin-ink);
+}
+
+.customerPhone {
+  font-family: var(--admin-font-mono);
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+}
+
+.paymentCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.trackingCode {
+  font-family: var(--admin-font-mono);
+  font-size: var(--admin-text-xs);
+  padding: 3px 7px;
+  border-radius: var(--admin-radius-xs);
+  background-color: var(--admin-surface-subtle);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-ink-secondary);
+}
+
+.mutedText {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-subtle);
+}
+
+.amountCell {
+  text-align: right;
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timeCell {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+  white-space: nowrap;
+}
+
+.actionCell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .controlsRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .controlsRow {
+    grid-template-columns: 1fr;
+  }
+}

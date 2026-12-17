@@ -1,0 +1,70 @@
+.panel {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-xs);
+  overflow: hidden;
+  contain: layout style;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.titleIcon {
+  color: var(--admin-ink-muted);
+  display: inline-flex;
+}
+
+.title {
+  font-size: var(--admin-text-md);
+  font-weight: 700;
+  color: var(--admin-ink);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: var(--admin-text-sm);
+  color: var(--admin-ink-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.body {
+  padding: 18px;
+}
+
+.bodyFlush {
+  padding: 0;
+}
+
+.footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+}

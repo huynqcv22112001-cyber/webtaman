@@ -1,0 +1,42 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.requiredMark {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.control {
+  width: 100%;
+}
+
+.hasError :is(input, select, textarea) {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.hint {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.error {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-danger);
+}

@@ -1,0 +1,196 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.queueList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.queueItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--admin-border);
+  transition: background-color 140ms ease;
+}
+
+.queueItem:last-child {
+  border-bottom: none;
+}
+
+.queueItem:hover {
+  background-color: var(--admin-surface-subtle);
+}
+
+.queueLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.queueIndicator {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--admin-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.indicatorWarning {
+  background-color: var(--admin-warning-bg);
+  color: var(--admin-warning);
+  border: 1px solid var(--admin-warning-border);
+}
+
+.indicatorInfo {
+  background-color: var(--admin-info-bg);
+  color: var(--admin-info);
+  border: 1px solid var(--admin-info-border);
+}
+
+.indicatorDanger {
+  background-color: var(--admin-danger-bg);
+  color: var(--admin-danger);
+  border: 1px solid var(--admin-danger-border);
+}
+
+.queueTitle {
+  font-size: var(--admin-text-base);
+  font-weight: 700;
+  color: var(--admin-ink);
+}
+
+.queueDesc {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.queueAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--admin-text-xs);
+  font-weight: 700;
+  color: var(--admin-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.queueAction:hover {
+  color: var(--admin-accent-hover);
+  text-decoration: underline;
+}
+
+.orderCodeLink {
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--admin-info);
+}
+
+.orderCodeLink:hover {
+  text-decoration: underline;
+}
+
+.customerCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.customerName {
+  font-weight: 600;
+  color: var(--admin-ink);
+}
+
+.customerPhone {
+  font-family: var(--admin-font-mono);
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+}
+
+.badgeStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.amountCell {
+  text-align: right;
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timeCell {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+  white-space: nowrap;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklistItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--admin-radius-sm);
+  background-color: var(--admin-surface-subtle);
+  border: 1px solid var(--admin-border);
+  font-size: var(--admin-text-sm);
+}
+
+.checklistLabel {
+  color: var(--admin-ink-secondary);
+  font-weight: 500;
+}
+
+@media (max-width: 1180px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspaceGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpiGrid {
+    grid-template-columns: 1fr;
+  }
+}

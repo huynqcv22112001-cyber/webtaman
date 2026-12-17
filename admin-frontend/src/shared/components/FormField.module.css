@@ -1,0 +1,36 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  font-size: var(--admin-text-sm);
+  font-weight: 600;
+  color: var(--admin-ink-secondary);
+}
+
+.required {
+  color: var(--admin-danger);
+  margin-left: 3px;
+}
+
+.hint {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-subtle);
+  line-height: 1.45;
+}
+
+.error {
+  font-size: var(--admin-text-xs);
+  font-weight: 600;
+  color: var(--admin-danger);
+  line-height: 1.4;
+}

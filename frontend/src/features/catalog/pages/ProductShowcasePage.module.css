@@ -1,0 +1,1069 @@
+.page {
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --cream-bg: #fbf8ef;
+  --cream-soft: #f7f2e5;
+  --cream-ink: #1b2821;
+  --cream-muted: #59675f;
+  --dark-bg: #0a0807;
+  --dark-ink: #f7f3ea;
+  --dark-muted: rgba(247, 243, 234, 0.72);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  overflow-x: clip;
+  background: var(--cream-bg);
+  color: var(--cream-ink);
+}
+
+/* ============================================================================
+   SECTION 1: HERO SHOWCASE (Warm Cream · Orbital Dashed Ring · Floating Parts)
+   ============================================================================ */
+
+.heroSection {
+  --mx: 0;
+  --my: 0;
+
+  position: relative;
+  min-height: calc(100svh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 5vh, 4.5rem) 1.5rem clamp(3.25rem, 6vh, 5rem);
+  background: radial-gradient(
+    circle at 50% 44%,
+    #fffefa 0%,
+    #fbf8ef 52%,
+    #f5efe0 100%
+  );
+  overflow: hidden;
+}
+
+.heroStage {
+  position: relative;
+  width: min(940px, 100%);
+  min-height: clamp(360px, 48vh, 470px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1rem, 2.2vh, 1.85rem);
+}
+
+/* Delicate dashed orbital circle behind the floating product */
+.orbitRing {
+  position: absolute;
+  width: clamp(290px, 34vw, 430px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(27, 40, 33, 0.22);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 900ms var(--ease-editorial),
+    transform 1100ms var(--ease-editorial);
+  pointer-events: none;
+}
+
+.heroVisible .orbitRing {
+  opacity: 1;
+  transform: scale(1);
+  animation: orbitSpin 72s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Central floating Hero product */
+.heroProductWrap {
+  position: relative;
+  z-index: 4;
+  width: clamp(220px, 26vw, 316px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.94) rotate(-9deg);
+  transition:
+    opacity 850ms var(--ease-editorial),
+    transform 1050ms var(--ease-editorial);
+}
+
+.heroVisible .heroProductWrap {
+  opacity: 1;
+  transform: translate3d(
+      calc(var(--mx) * 10px),
+      calc(var(--my) * 8px),
+      0
+    )
+    scale(1)
+    rotate(calc(-6.5deg + var(--mx) * 2.2deg));
+  transition:
+    opacity 850ms var(--ease-editorial),
+    transform 260ms ease-out;
+}
+
+.heroProductImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 28px 36px rgba(28, 38, 30, 0.17))
+    drop-shadow(0 6px 12px rgba(28, 38, 30, 0.08));
+  animation: heroFloat 6.2s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* 3 Orbiting floating detail cutouts (valve, teal double-zipper clip, cream linen) */
+.accentItem {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 900ms var(--ease-editorial),
+    transform 1150ms var(--ease-editorial);
+}
+
+.accentImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 12px 18px rgba(27, 40, 33, 0.14));
+}
+
+.accentValve {
+  width: clamp(58px, 6.2vw, 82px);
+  top: 18%;
+  left: calc(50% - clamp(160px, 18.5vw, 225px));
+  transform: translate3d(38px, 24px, 0) scale(0.75) rotate(-26deg);
+  transition-delay: 140ms;
+}
+
+.heroVisible .accentValve {
+  opacity: 1;
+  transform: translate3d(
+      calc(var(--mx) * -16px),
+      calc(var(--my) * -14px),
+      0
+    )
+    scale(1)
+    rotate(-16deg);
+}
+
+.accentValve .accentImg {
+  animation: accentDriftA 5.8s ease-in-out infinite;
+}
+
+.accentLinen {
+  width: clamp(68px, 7.6vw, 98px);
+  bottom: 14%;
+  left: calc(50% - clamp(152px, 18vw, 222px));
+  transform: translate3d(34px, -22px, 0) scale(0.76) rotate(22deg);
+  transition-delay: 240ms;
+}
+
+.heroVisible .accentLinen {
+  opacity: 1;
+  transform: translate3d(
+      calc(var(--mx) * -14px),
+      calc(var(--my) * 16px),
+      0
+    )
+    scale(1)
+    rotate(11deg);
+}
+
+.accentLinen .accentImg {
+  animation: accentDriftB 6.6s ease-in-out infinite;
+}
+
+.accentZipper {
+  width: clamp(56px, 6vw, 80px);
+  bottom: 19%;
+  right: calc(50% - clamp(162px, 19vw, 232px));
+  transform: translate3d(-38px, -18px, 0) scale(0.74) rotate(-22deg);
+  transition-delay: 320ms;
+}
+
+.heroVisible .accentZipper {
+  opacity: 1;
+  transform: translate3d(
+      calc(var(--mx) * 18px),
+      calc(var(--my) * 14px),
+      0
+    )
+    scale(1)
+    rotate(-12deg);
+}
+
+.accentZipper .accentImg {
+  animation: accentDriftC 5.4s ease-in-out infinite;
+}
+
+@keyframes accentDriftA {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+
+@keyframes accentDriftB {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(-3deg);
+  }
+}
+
+@keyframes accentDriftC {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+}
+
+/* 5 Editorial callout labels around the dashed ring (mirroring 00:01) */
+.annotation {
+  position: absolute;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1rem, 1.35vw, 1.24rem);
+  font-weight: 500;
+  color: rgba(27, 40, 33, 0.8);
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(8px);
+  transition:
+    opacity 900ms var(--ease-editorial),
+    filter 950ms var(--ease-editorial),
+    transform 900ms var(--ease-editorial);
+}
+
+.heroVisible .annotation {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+.annotationDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #184c3b;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.posLeftTop {
+  top: 29%;
+  left: clamp(0.5rem, 6vw, 4.5rem);
+  flex-direction: row-reverse;
+}
+
+.posLeftBottom {
+  bottom: 24%;
+  left: clamp(0.5rem, 5vw, 3.8rem);
+  flex-direction: row-reverse;
+}
+
+.posRightTop {
+  top: 15%;
+  right: clamp(0.5rem, 6vw, 4.8rem);
+}
+
+.posRightMid {
+  top: 50%;
+  right: clamp(0rem, 2.5vw, 2.2rem);
+}
+
+.posRightBottom {
+  bottom: 12%;
+  right: clamp(0.5rem, 6.5vw, 5.2rem);
+}
+
+/* Hero Title Block below the circle */
+.heroCaption {
+  text-align: center;
+  max-width: 860px;
+  z-index: 6;
+}
+
+.heroTitle {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-ink);
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 850ms var(--ease-editorial) 180ms,
+    transform 850ms var(--ease-editorial) 180ms;
+}
+
+.heroVisible .heroTitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heroSubtitle {
+  margin-top: 0.45rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.1vw, 1.62rem);
+  font-weight: 400;
+  color: rgba(27, 40, 33, 0.72);
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(8px);
+  transition:
+    opacity 1000ms var(--ease-editorial) 360ms,
+    filter 1100ms var(--ease-editorial) 360ms,
+    transform 1000ms var(--ease-editorial) 360ms;
+}
+
+.heroVisible .heroSubtitle {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+.heroScrollCue {
+  margin-top: clamp(1.75rem, 3.5vh, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(27, 40, 33, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--cream-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 700ms ease 580ms,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.heroVisible .heroScrollCue {
+  opacity: 1;
+}
+
+.heroScrollCue:hover {
+  border-color: rgba(24, 76, 59, 0.45);
+  color: #184c3b;
+  transform: translateY(2px);
+}
+
+/* Mobile fallback pill list for the 5 hero callouts */
+.mobileAnnotationRow {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .annotation {
+    display: none;
+  }
+
+  .mobileAnnotationRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 0.9rem;
+    margin-top: 1.25rem;
+    max-width: 460px;
+  }
+
+  .mobileAnnotationChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(27, 40, 33, 0.82);
+  }
+}
+
+/* ============================================================================
+   SECTION 2: DARK PERSPECTIVE PRODUCT CAROUSEL (Matching 00:02 - 00:03)
+   ============================================================================ */
+
+.carouselSection {
+  --slot-step: 245px;
+
+  position: relative;
+  scroll-margin-top: 68px;
+  min-height: calc(100svh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.25rem, 4vh, 3.25rem) 1rem clamp(2.25rem, 4vh, 3.25rem);
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 48%,
+    #161210 0%,
+    #0b0908 55%,
+    #070605 100%
+  );
+  color: var(--dark-ink);
+  overflow: hidden;
+  user-select: none;
+}
+
+.carouselHeader {
+  text-align: center;
+  margin-bottom: clamp(0.85rem, 2vh, 1.5rem);
+  z-index: 12;
+  padding-inline: 1rem;
+}
+
+.carouselEyebrowHeading {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dark-ink);
+  line-height: 1.2;
+}
+
+.carouselSubheading {
+  margin-top: 0.25rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-weight: 400;
+  color: rgba(247, 243, 234, 0.78);
+}
+
+/* Interactive horizontal stage */
+.carouselStage {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: clamp(265px, 36vh, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+/* Dynamic soft radial glow underneath the active center product */
+.ambientGlow {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: clamp(300px, 36vw, 480px);
+  height: clamp(175px, 21vw, 255px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(58px);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 2;
+  transition: background 650ms ease;
+}
+
+.ambientGlowCore {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: clamp(170px, 19vw, 260px);
+  height: clamp(78px, 10vw, 120px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 3;
+  transition: background 650ms ease;
+}
+
+/* Individual product slot inside virtualized 7-slot infinite track */
+.carouselSlot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(175px, 19vw, 250px);
+  height: clamp(240px, 32vh, 320px);
+  margin-left: calc(clamp(175px, 19vw, 250px) / -2);
+  margin-top: calc(clamp(240px, 32vh, 320px) / -2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 680ms var(--ease-editorial),
+    opacity 540ms ease,
+    filter 540ms ease;
+}
+
+.carouselSlot:focus-visible .carouselImg {
+  outline: 2px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+.carouselImg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.75));
+  transition: transform 350ms var(--ease-editorial);
+}
+
+/* Slot positions & perspective tilts (matching 00:02 - 00:03) */
+.slotCenter {
+  z-index: 10;
+  opacity: 1;
+  filter: brightness(1.04) saturate(1.04);
+  transform: translate3d(0, -10px, 0) scale(1.16) rotate(0deg);
+}
+
+.slotLeft1 {
+  z-index: 7;
+  opacity: 0.88;
+  filter: brightness(0.84);
+  transform: translate3d(calc(var(--slot-step) * -1), 18px, 0) scale(0.84) rotate(-8.5deg);
+}
+
+.slotRight1 {
+  z-index: 7;
+  opacity: 0.88;
+  filter: brightness(0.84);
+  transform: translate3d(var(--slot-step), 18px, 0) scale(0.84) rotate(8.5deg);
+}
+
+.slotLeft2 {
+  z-index: 4;
+  opacity: 0.56;
+  filter: brightness(0.7);
+  transform: translate3d(calc(var(--slot-step) * -1.86), 36px, 0) scale(0.7) rotate(-13deg);
+}
+
+.slotRight2 {
+  z-index: 4;
+  opacity: 0.56;
+  filter: brightness(0.7);
+  transform: translate3d(calc(var(--slot-step) * 1.86), 36px, 0) scale(0.7) rotate(13deg);
+}
+
+.slotLeft3 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  filter: brightness(0.55);
+  transform: translate3d(calc(var(--slot-step) * -2.62), 54px, 0) scale(0.56) rotate(-16deg);
+}
+
+.slotRight3 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  filter: brightness(0.55);
+  transform: translate3d(calc(var(--slot-step) * 2.62), 54px, 0) scale(0.56) rotate(16deg);
+}
+
+.slotLeft1:hover,
+.slotRight1:hover {
+  opacity: 0.98;
+  filter: brightness(0.95);
+}
+
+.slotLeft2:hover,
+.slotRight2:hover {
+  opacity: 0.78;
+  filter: brightness(0.84);
+}
+
+/* Active product caption + Add to Cart + Prev/Next circular arrows */
+.carouselMeta {
+  position: relative;
+  z-index: 12;
+  margin-top: clamp(0.6rem, 1.4vh, 1.1rem);
+  text-align: center;
+  max-width: 540px;
+  padding-inline: 1rem;
+  animation: captionReveal 420ms var(--ease-editorial) both;
+}
+
+@keyframes captionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.activeProductName {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.activeProductDesc {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(247, 243, 234, 0.7);
+}
+
+.activeProductPriceRow {
+  margin-top: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: rgba(247, 243, 234, 0.86);
+}
+
+.activeDimensionTag {
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.activePriceText {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.carouselControls {
+  position: relative;
+  z-index: 12;
+  margin-top: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.arrowButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.arrowButton:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.arrowButton:active {
+  transform: scale(0.96);
+}
+
+.addBasketButton {
+  min-width: 158px;
+  min-height: 44px;
+  padding: 0.68rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #f8f5ee;
+  color: #141210;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.addBasketButton:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.16);
+}
+
+.addBasketButton:active {
+  transform: translateY(0);
+}
+
+.addBasketButtonAdded {
+  background: #1b664d;
+  border-color: #2f9472;
+  color: #ffffff;
+}
+
+.addBasketButtonAdded:hover {
+  background: #1f7458;
+}
+
+.carouselSecondaryRow {
+  position: relative;
+  z-index: 12;
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.detailTextLink {
+  color: rgba(247, 243, 234, 0.66);
+  font-size: 0.84rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 243, 234, 0.25);
+  padding-bottom: 2px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.detailTextLink:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.dotRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dotBtn {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+  transition: width 260ms var(--ease-editorial), background-color 220ms ease;
+}
+
+.dotBtn:hover {
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.dotBtnActive {
+  width: 24px;
+  background: #f8f5ee;
+}
+
+@media (max-width: 1024px) {
+  .carouselSection {
+    --slot-step: 195px;
+  }
+}
+
+@media (max-width: 640px) {
+  .carouselSection {
+    --slot-step: 152px;
+  }
+
+  .slotLeft2,
+  .slotRight2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ============================================================================
+   SECTION 3: EDITORIAL LIFESTYLE BANNER (Matching 00:04)
+   ============================================================================ */
+
+.editorialSection {
+  position: relative;
+  width: 100%;
+  min-height: clamp(500px, 74svh, 700px);
+  background: #f8f3e8;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.editorialMediaLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.editorialBgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+
+/* Seamless fade into warm cream on the right half so typography always stays crisp */
+.editorialGradientVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 243, 232, 0) 0%,
+    rgba(248, 243, 232, 0) 40%,
+    rgba(248, 243, 232, 0.72) 55%,
+    rgba(248, 243, 232, 0.96) 66%,
+    #f8f3e8 78%
+  );
+  pointer-events: none;
+}
+
+.editorialInner {
+  position: relative;
+  z-index: 3;
+  width: min(1260px, 100%);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vh, 5.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.editorialCopy {
+  grid-column: 2;
+  max-width: 500px;
+  justify-self: end;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(20px);
+  transition:
+    opacity 950ms var(--ease-editorial),
+    filter 1050ms var(--ease-editorial),
+    transform 950ms var(--ease-editorial);
+}
+
+.editorialVisible .editorialCopy {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+.editorialEyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #184c3b;
+}
+
+.editorialHeading {
+  margin-top: 0.8rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.16;
+  color: #1a2820;
+  letter-spacing: -0.01em;
+}
+
+.editorialHeading em {
+  font-style: italic;
+  color: #184c3b;
+}
+
+.editorialBody {
+  margin-top: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: #46554d;
+}
+
+.editorialMetrics {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(27, 40, 33, 0.12);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.metricValue {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #184c3b;
+}
+
+.metricLabel {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #55655d;
+}
+
+.editorialActions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.editorialPrimaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.72rem 1.6rem;
+  border-radius: 999px;
+  background: #184c3b;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.editorialPrimaryCta:hover {
+  background: #123b2e;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.editorialSecondaryCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0.6rem 0.4rem;
+  color: #1b2821;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(27, 40, 33, 0.35);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.editorialSecondaryCta:hover {
+  color: #184c3b;
+  border-color: #184c3b;
+}
+
+@media (max-width: 900px) {
+  .editorialSection {
+    min-height: auto;
+    flex-direction: column;
+  }
+
+  .editorialMediaLayer {
+    position: relative;
+    width: 100%;
+    height: clamp(240px, 52vw, 340px);
+  }
+
+  .editorialBgImage {
+    object-position: 18% center;
+  }
+
+  .editorialGradientVeil {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 243, 232, 0) 58%,
+      #f8f3e8 100%
+    );
+  }
+
+  .editorialInner {
+    display: block;
+    padding-top: 1.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .editorialCopy {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroVisible .orbitRing,
+  .heroProductImg,
+  .accentValve .accentImg,
+  .accentLinen .accentImg,
+  .accentZipper .accentImg {
+    animation: none;
+  }
+
+  .orbitRing,
+  .heroProductWrap,
+  .accentItem,
+  .annotation,
+  .heroTitle,
+  .heroSubtitle,
+  .editorialCopy {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

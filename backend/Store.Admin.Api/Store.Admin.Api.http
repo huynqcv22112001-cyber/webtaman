@@ -1,0 +1,125 @@
+@Store.Admin.Api_HostAddress = http://localhost:5001
+
+### Health Live
+GET {{Store.Admin.Api_HostAddress}}/api/health/live
+Accept: application/json
+
+### Health Ready (PostgreSQL connectivity)
+GET {{Store.Admin.Api_HostAddress}}/api/health/ready
+Accept: application/json
+
+### Admin Login
+POST {{Store.Admin.Api_HostAddress}}/api/admin/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "admin",
+  "password": "TamAnAdmin@Dev123"
+}
+
+### Admin Profile (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/auth/me
+Accept: application/json
+
+### Admin Logout (Requires Cookie Auth)
+POST {{Store.Admin.Api_HostAddress}}/api/admin/auth/logout
+Accept: application/json
+
+### Admin Dashboard Summary (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/dashboard/summary
+Accept: application/json
+
+### Admin List Orders (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/orders?page=1&pageSize=20
+Accept: application/json
+
+### Admin Order Detail (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/orders/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### Admin Update Order Status (Requires Cookie Auth)
+PATCH {{Store.Admin.Api_HostAddress}}/api/admin/orders/00000000-0000-0000-0000-000000000001/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nextStatus": "Confirmed",
+  "note": "Đã gọi xác nhận đơn với khách"
+}
+
+### Admin Confirm Order Payment (Requires Cookie Auth)
+PATCH {{Store.Admin.Api_HostAddress}}/api/admin/orders/00000000-0000-0000-0000-000000000001/payment
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nextPaymentStatus": "Paid",
+  "note": "Đã nhận chuyển khoản VietQR"
+}
+
+### Admin Upsert Order Shipment (Requires Cookie Auth)
+POST {{Store.Admin.Api_HostAddress}}/api/admin/orders/00000000-0000-0000-0000-000000000001/shipments
+Content-Type: application/json
+Accept: application/json
+
+{
+  "carrierName": "Giao Hàng Nhanh",
+  "trackingNumber": "GHN202600001"
+}
+
+### Admin List Products (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/products
+Accept: application/json
+
+### Admin Product Detail (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/products/10000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### Admin Create Product (Requires Cookie Auth)
+POST {{Store.Admin.Api_HostAddress}}/api/admin/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "sku": "BAG-50X35",
+  "slug": "tui-hut-chan-khong-50x35",
+  "name": "Túi hút chân không 50×35 cm",
+  "type": "SingleBag",
+  "usageNeeds": ["travel"],
+  "dimensionsLabel": "50×35 cm",
+  "shortDescription": "Cỡ mini cho phụ kiện và đồ cá nhân.",
+  "description": "Túi hút chân không cỡ mini 50×35 cm.",
+  "usageGuide": "Gấp gọn, miết khóa kéo kép và hút khí.",
+  "warrantyInfo": "Đổi mới trong 7 ngày nếu lỗi nhà sản xuất.",
+  "priceVnd": 15000,
+  "isSamplePrice": true,
+  "saleStatus": "Available",
+  "displayOrder": 100
+}
+
+### Admin Update Product (Requires Cookie Auth)
+PUT {{Store.Admin.Api_HostAddress}}/api/admin/products/10000000-0000-0000-0000-000000000001
+Content-Type: application/json
+Accept: application/json
+
+{
+  "sku": "BAG-60X40",
+  "slug": "tui-hut-chan-khong-60x40",
+  "name": "Túi hút chân không 60×40 cm",
+  "type": "SingleBag",
+  "usageNeeds": ["travel", "wardrobe"],
+  "dimensionsLabel": "60×40 cm",
+  "shortDescription": "Cỡ nhỏ gọn cho áo phông, đồ lót, khăn và quần áo gấp gọn mang theo vali.",
+  "description": "Túi hút chân không Tâm An cỡ 60×40 cm.",
+  "usageGuide": "Gấp gọn quần áo khô sạch, miết khóa kéo kép và hút khí.",
+  "warrantyInfo": "Đổi mới trong 7 ngày nếu lỗi van hoặc rách đường hàn từ nhà sản xuất.",
+  "priceVnd": 19000,
+  "isSamplePrice": false,
+  "saleStatus": "Available",
+  "displayOrder": 101
+}
+
+### Admin Reports Overview (Requires Cookie Auth)
+GET {{Store.Admin.Api_HostAddress}}/api/admin/reports/overview?fromUtc=2026-12-01T00:00:00Z&toUtc=2026-12-31T23:59:59Z
+Accept: application/json

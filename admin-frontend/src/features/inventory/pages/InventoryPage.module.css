@@ -1,0 +1,800 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Friendly 1-line warehouse mental model banner */
+.infoStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: var(--admin-radius-md);
+  border: 1px solid var(--admin-accent-border);
+  background-color: var(--admin-accent-soft);
+  color: #134E4A;
+  font-size: var(--admin-text-sm);
+  line-height: 1.45;
+}
+
+.infoStripIcon {
+  color: var(--admin-accent);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.summaryStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sectionSwitchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.viewSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--admin-radius-md);
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow-xs);
+  gap: 4px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.viewSwitchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: calc(var(--admin-radius-md) - 3px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--admin-ink-secondary);
+  font-size: var(--admin-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.viewSwitchBtn:hover {
+  color: var(--admin-ink);
+  background-color: var(--admin-surface-subtle);
+}
+
+.viewSwitchBtnActive {
+  background-color: var(--admin-rail-bg);
+  color: #FFFFFF;
+}
+
+.viewSwitchBtnActive:hover {
+  background-color: var(--admin-rail-bg);
+  color: #FFFFFF;
+}
+
+/* Filter Toolbar */
+.filterCard {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-xs);
+  padding: 13px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filterRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.typeSelect {
+  width: auto;
+  min-width: 148px;
+  min-height: 36px;
+  font-size: var(--admin-text-sm);
+}
+
+.searchWrap {
+  position: relative;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--admin-ink-subtle);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-left: 36px;
+  min-height: 36px;
+}
+
+/* Table Cells & Stock Meter */
+.skuCode {
+  font-family: var(--admin-font-mono);
+  font-size: var(--admin-text-xs);
+  font-weight: 600;
+  color: var(--admin-ink-subtle);
+}
+
+.productRowIdentity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.productRowThumb {
+  width: 46px;
+  height: 38px;
+  border-radius: 7px;
+  border: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--admin-ink-subtle);
+}
+
+.productRowThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.productCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.productName {
+  font-weight: 700;
+  color: var(--admin-ink);
+}
+
+.productSub {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+}
+
+.stockMeterCell {
+  width: 185px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stockMeterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stockNumber {
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--admin-success);
+}
+
+.stockNumberLow {
+  color: #B45309;
+}
+
+.stockNumberZero {
+  color: #B91C1C;
+}
+
+.stockTrack {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--admin-border);
+  overflow: hidden;
+}
+
+.stockFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 180ms ease;
+}
+
+.stockFillOk {
+  background-color: var(--admin-accent);
+}
+
+.stockFillLow {
+  background-color: #D97706;
+}
+
+.stockFillZero {
+  background-color: var(--admin-danger);
+}
+
+.thresholdCell {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+  white-space: nowrap;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.deltaPositive {
+  font-family: var(--admin-font-mono);
+  font-weight: 700;
+  color: #047857;
+}
+
+.deltaNegative {
+  font-family: var(--admin-font-mono);
+  font-weight: 700;
+  color: #B91C1C;
+}
+
+.deltaZero {
+  font-family: var(--admin-font-mono);
+  font-weight: 600;
+  color: var(--admin-ink-muted);
+}
+
+.paginationRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================================
+   COMBO CAPACITY ANALYSIS CARDS (Intuitive Visual Breakdown)
+   ========================================================================= */
+.comboCardsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comboCapCard {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-xs);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comboCapHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.comboCapLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.comboCapCountBox {
+  min-width: 98px;
+  padding: 9px 12px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid var(--admin-border);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.comboCapCountOk {
+  background-color: var(--admin-success-bg);
+  border-color: var(--admin-success-border);
+  color: var(--admin-success);
+}
+
+.comboCapCountLow {
+  background-color: var(--admin-warning-bg);
+  border-color: var(--admin-warning-border);
+  color: #92400E;
+}
+
+.comboCapCountZero {
+  background-color: var(--admin-danger-bg);
+  border-color: var(--admin-danger-border);
+  color: var(--admin-danger);
+}
+
+.comboCapNum {
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.comboCapUnit {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.comboCapMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.comboCapTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.comboCapTitle {
+  font-size: var(--admin-text-md);
+  font-weight: 700;
+  color: var(--admin-ink);
+  margin: 0;
+}
+
+.comboCapExplain {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-muted);
+  line-height: 1.45;
+}
+
+.comboCompGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.comboCompTile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+}
+
+.comboCompTileBottleneck {
+  border-color: #F59E0B;
+  background-color: #FFFBEB;
+}
+
+.comboCompTileOut {
+  border-color: #F87171;
+  background-color: #FEF2F2;
+}
+
+.comboCompHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--admin-text-xs);
+}
+
+.comboCompName {
+  font-weight: 700;
+  color: var(--admin-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comboCompSets {
+  font-family: var(--admin-font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.comboCompFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: var(--admin-ink-muted);
+}
+
+/* =========================================================================
+   SLIDE-OVER STOCK DRAWERS (Adjust & Multi-Line Receipt)
+   ========================================================================= */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(2px);
+  z-index: var(--z-modal);
+  display: flex;
+  justify-content: flex-end;
+  animation: drawer-backdrop-fade 120ms ease-out;
+}
+
+.drawer {
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  background-color: var(--admin-surface);
+  box-shadow: var(--admin-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  z-index: calc(var(--z-modal) + 1);
+  contain: layout style paint;
+  animation: drawer-slide-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.drawerWide {
+  max-width: 640px;
+}
+
+@keyframes drawer-backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translate3d(24px, 0, 0);
+    opacity: 0.92;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  background-color: var(--admin-rail-bg);
+  color: #F8FAFC;
+  border-bottom: 1px solid var(--admin-rail-border);
+}
+
+.drawerTitle {
+  font-size: var(--admin-text-lg);
+  font-weight: 700;
+}
+
+.drawerSubtitle {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-rail-muted);
+  margin-top: 3px;
+}
+
+.drawerClose {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid var(--admin-rail-border);
+  background-color: var(--admin-rail-surface);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawerClose:hover {
+  background-color: var(--admin-rail-surface-hover);
+  color: #FFFFFF;
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.previewBanner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--admin-radius-md);
+  border: 1px solid var(--admin-border-strong);
+  background-color: var(--admin-surface-subtle);
+}
+
+.previewSkuRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.previewMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--admin-border-strong);
+}
+
+.previewMetricBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.previewMetricLabel {
+  font-size: 0.72rem;
+  color: var(--admin-ink-muted);
+}
+
+.previewMetricValue {
+  font-family: var(--admin-font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--admin-ink);
+}
+
+/* Combo Impact Preview Box inside StockAdjustDrawer */
+.comboImpactBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid var(--admin-success-border);
+  background-color: var(--admin-success-bg);
+  color: #134E4A;
+  font-size: var(--admin-text-xs);
+}
+
+.comboImpactTitle {
+  font-weight: 700;
+  font-size: var(--admin-text-sm);
+}
+
+.comboImpactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.comboImpactDelta {
+  font-family: var(--admin-font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modeBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--admin-radius-sm);
+  border: 1.5px solid var(--admin-border-strong);
+  background-color: var(--admin-surface);
+  color: var(--admin-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.modeBtn:hover {
+  border-color: var(--admin-accent);
+}
+
+.modeBtnActive {
+  border-color: var(--admin-accent);
+  background-color: #F0FDFA;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+}
+
+.modeBtnTitle {
+  font-size: var(--admin-text-sm);
+  font-weight: 700;
+}
+
+.modeBtnSub {
+  font-size: 0.72rem;
+  color: var(--admin-ink-muted);
+}
+
+.quickChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quickChip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border-strong);
+  background-color: var(--admin-surface);
+  color: var(--admin-ink-secondary);
+  font-family: var(--admin-font-mono);
+  font-size: var(--admin-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quickChip:hover:not(:disabled) {
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+  background-color: #F0FDFA;
+}
+
+.quickChip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.syncToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--admin-radius-sm);
+  background-color: #F0FDFA;
+  border: 1px solid #99F6E4;
+  font-size: var(--admin-text-sm);
+  color: #134E4A;
+  cursor: pointer;
+}
+
+.drawerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+}
+
+.drawerFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.storefrontLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--admin-text-xs);
+  font-weight: 600;
+  color: var(--admin-accent, #0F766E);
+  text-decoration: none;
+}
+
+.storefrontLink:hover {
+  text-decoration: underline;
+}
+
+/* Receipt Drawer Lines */
+.receiptLines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.receiptLineCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid var(--admin-border-strong);
+  background-color: var(--admin-surface-subtle);
+}
+
+.receiptLineTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 105px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.receiptLineMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--admin-ink-muted);
+  flex-wrap: wrap;
+}
+
+.receiptSummaryBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--admin-radius-sm);
+  border: 1px solid #99F6E4;
+  background-color: #F0FDFA;
+  color: #134E4A;
+  font-size: var(--admin-text-sm);
+}
+
+@media (max-width: 1024px) {
+  .summaryStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .comboCompGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .summaryStrip,
+  .comboCompGrid,
+  .formGrid,
+  .modeGrid {
+    grid-template-columns: 1fr;
+  }
+}

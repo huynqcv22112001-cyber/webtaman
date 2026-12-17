@@ -1,0 +1,242 @@
+.page {
+  padding-block: var(--space-6, 1.5rem) var(--space-12, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6, 1.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+    gap: var(--space-8, 2rem);
+  }
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+  min-width: 0;
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  margin-bottom: var(--space-3, 0.75rem);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text, #172c23);
+}
+
+.editLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target, 44px);
+  padding-inline: var(--space-2, 0.5rem);
+  color: var(--color-brand, #184c3b);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.editLink:hover {
+  text-decoration: underline;
+}
+
+.infoList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  font-size: 0.9375rem;
+}
+
+.infoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+}
+
+.infoRow dt {
+  color: var(--color-text-muted, #52635b);
+  min-width: 120px;
+}
+
+.infoRow dd {
+  margin: 0;
+  color: var(--color-text, #172c23);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.lineList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.lineItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3, 0.75rem);
+  padding-bottom: var(--space-3, 0.75rem);
+  border-bottom: 1px solid var(--color-border, #d8dfd8);
+  font-size: 0.9375rem;
+}
+
+.lineItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.muted {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted, #52635b);
+  line-height: 1.55;
+}
+
+.paymentOptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.paymentOptionCard {
+  padding: var(--space-4, 1rem);
+  border: 1px solid var(--color-border, #d8dfd8);
+  border-radius: var(--radius-md, 10px);
+  background-color: var(--color-surface-muted, #eff2ec);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  cursor: pointer;
+}
+
+.paymentOptionSelected {
+  border: 2px solid var(--color-brand, #184c3b);
+  background-color: var(--color-surface, #ffffff);
+}
+
+.paymentOptionDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.paymentRadioLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+.paymentOptionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+}
+
+.paymentOptionTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text, #172c23);
+}
+
+.summaryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+@media (min-width: 960px) {
+  .summaryColumn {
+    position: sticky;
+    top: calc(var(--space-12, 3rem) + var(--space-8, 2rem));
+  }
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+.summaryList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  font-size: 0.9375rem;
+}
+
+.summaryRow dt {
+  color: var(--color-text-muted, #52635b);
+}
+
+.summaryRow dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text, #172c23);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryTotal {
+  padding-top: var(--space-3, 0.75rem);
+  border-top: 1px solid var(--color-border, #d8dfd8);
+  font-size: 1.0625rem;
+}
+
+.summaryTotal dt,
+.summaryTotal dd {
+  color: var(--color-brand, #184c3b);
+  font-weight: 700;
+}
+
+.policyLinks {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-muted, #52635b);
+  text-align: center;
+}
+
+.policyLink {
+  color: var(--color-brand, #184c3b);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.idempotencyNote {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted, #52635b);
+  word-break: break-all;
+}

@@ -1,0 +1,106 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-xs);
+  contain: layout style;
+  transition: border-color 110ms ease, transform 110ms ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--admin-radius-md) var(--admin-radius-md) 0 0;
+  background-color: var(--stat-accent, var(--admin-border-strong));
+}
+
+.clickable {
+  text-decoration: none;
+}
+
+.buttonCard {
+  width: 100%;
+  text-align: left;
+}
+
+.clickable:hover {
+  border-color: var(--admin-border-strong);
+  box-shadow: var(--admin-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.active {
+  border-color: var(--stat-accent, var(--admin-accent));
+  box-shadow: 0 0 0 1px var(--stat-accent, var(--admin-accent)), var(--admin-shadow-sm);
+}
+
+.tone-neutral {
+  --stat-accent: #64748B;
+}
+
+.tone-info {
+  --stat-accent: var(--admin-info);
+}
+
+.tone-success {
+  --stat-accent: var(--admin-accent);
+}
+
+.tone-warning {
+  --stat-accent: #D97706;
+}
+
+.tone-danger {
+  --stat-accent: var(--admin-danger);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.label {
+  font-size: var(--admin-text-sm);
+  font-weight: 600;
+  color: var(--admin-ink-muted);
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--admin-radius-xs);
+  background-color: var(--admin-surface-subtle);
+  border: 1px solid var(--admin-border);
+  color: var(--stat-accent);
+  flex-shrink: 0;
+}
+
+.value {
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--admin-ink);
+}
+
+.caption {
+  font-size: var(--admin-text-xs);
+  color: var(--admin-ink-subtle);
+  line-height: 1.4;
+}

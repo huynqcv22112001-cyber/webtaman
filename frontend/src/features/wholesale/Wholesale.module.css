@@ -1,0 +1,95 @@
+.page, .checkout {color:#123f30; font-family:system-ui,sans-serif}
+.hero {background:#e8f0e9;border-bottom:1px solid #dbe6dc}
+.heroInner,.columns {width:min(1160px,calc(100% - 40px));margin:auto}
+.heroInner {display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:34px 0 29px}
+.eyebrow {font-size:11px;font-weight:750;letter-spacing:.07em;color:#30644e}
+.hero h1 {font-size:clamp(32px,3.5vw,50px);line-height:1.15;letter-spacing:-.045em;margin:8px 0;color:inherit}
+.hero h1+p {color:#536d60;font-size:15px}
+.tiers {display:flex;gap:10px;flex-wrap:wrap}
+.tiers>div {background:white;border:1px solid #dde7df;border-radius:11px;padding:9px 13px;font-size:15px}
+.page small,.checkout small {display:block;color:#52695f;font-size:11px;font-weight:400}
+.columns {display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:18px;align-items:start;padding:23px 0 28px}
+.card,.summary,.checkoutCard {background:white;border:1px solid #dce7df;border-radius:15px}
+.card {overflow:hidden}
+.intro,.summary {padding:16px 17px}
+.page h2,.checkout h2 {font-size:22px;letter-spacing:-.035em;color:inherit}
+.intro p {font-size:13px;color:#53695f;margin:2px 0 10px}
+.filters,.badges {display:flex;gap:5px;flex-wrap:wrap}
+.filters button,.badges span {border:1px solid #dce7df;border-radius:20px;background:white;padding:5px 11px;font-size:12px;font-weight:700;color:#174e3b;cursor:pointer}
+.filters button[aria-pressed=true],.primary {background:#14533e;color:white}
+.tableHead,.row {display:grid;grid-template-columns:minmax(0,1fr) 110px 123px;align-items:center;padding:0 17px;gap:14px}
+.tableHead {height:34px;background:#eff4f0;font-size:11px;font-weight:700;color:#51695d;border-block:1px solid #dce7df}
+.tableHead span:last-child {text-align:center}
+.group {background:#f7faf7;color:#32664e;font-size:12px;line-height:31px;padding-inline:17px;border-bottom:1px solid #e7eee9}
+.row {min-height:57px;border-bottom:1px solid #edf1ee}
+.row:last-child {border:0}
+.row[data-selected=true] {background:#f3f8f2}
+.product {display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.4}
+.product img {object-fit:cover;border-radius:4px;flex-shrink:0}
+.product small {margin-top:3px}
+.price {font-size:12px;white-space:nowrap}
+.stepper {display:grid;grid-template-columns:1fr 1.2fr 1fr;overflow:hidden;border:1px solid #dbe6dd;border-radius:8px}
+.stepper button,.stepper input {background:#f8faf8;border:0;border-radius:0;width:100%;min-width:0;min-height:32px;padding:0;text-align:center;font-size:14px;font-weight:700;cursor:pointer}
+.stepper input {background:white;border-inline:1px solid #edf1ee;font-size:12px;cursor:text}
+.stepper :focus-visible {outline-offset:-3px}
+.stepper button:disabled,.textBtn:disabled {opacity:.45;cursor:default}
+.summary {position:sticky;top:84px;scroll-margin-top:84px}
+.summaryHead,.amount,.total,.count,.reviewLine {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.textBtn {font-size:11px;text-decoration:underline;border:0;background:transparent;cursor:pointer;color:#376c55;padding:4px}
+.count {justify-content:flex-start;font-size:13px;color:#51695d;margin:10px 0 6px}
+.count b {font-size:30px;line-height:1.1;color:#153f30}
+.count strong {margin-left:auto;background:#e8f1e8;border-radius:16px;padding:4px 10px;font-size:11px;color:#286043}
+.track {height:8px;border-radius:8px;background:#e8efe8;overflow:hidden;position:relative}
+.trackFill {background:#337958;height:100%;border-radius:inherit;transition:width 180ms ease}
+.trackTick {position:absolute;top:0;bottom:0;border-left:1px solid white;pointer-events:none}
+.scale {position:relative;height:16px;font-size:11px;color:#52695f;margin-top:3px}
+.scaleMark {position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scaleMarkStart {left:0;transform:none}
+.scaleMarkEnd {right:0;left:auto;transform:none}
+.notice,.total {background:#edf4ec;border-radius:8px;font-weight:700}
+.notice {margin:10px 0 15px;padding:8px 9px;font-size:12px}
+.amount {font-size:12px;color:#546c60;margin:10px 0 6px}
+.total {padding:9px;border:1px solid #dce8dd;font-size:12px;margin:8px 0 10px}
+.total strong {color:#16583f;font-size:24px;letter-spacing:-.045em}
+.total small {font-size:10px;font-weight:600}
+.primary {display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;border:0;border-radius:30px;text-decoration:none;font-size:15px;font-weight:700;cursor:pointer;padding:6px 14px}
+.primary:hover {background:#103e2f;color:white}
+.primary:disabled {background:#dce6dd;color:#52695c;cursor:not-allowed}
+.badges {justify-content:center;margin:9px 0;gap:10px}
+.badges span {border-radius:5px;padding:2px 8px;font-size:11px;cursor:default}
+.footnote {text-align:center;font-size:11px;color:#556e60}
+.mobileBar {display:none}
+.checkout {max-width:720px;padding:26px 16px;margin:auto}
+.checkoutCard {padding:clamp(18px,4vw,32px);margin-top:14px;display:grid;gap:12px}
+.checkout h1 {font-size:30px;letter-spacing:-.04em}
+.checkoutCard>p {font-size:14px}
+.form {display:grid;gap:12px}
+.form label {display:grid;gap:4px;font-weight:600;font-size:14px}
+.form input:not([type=radio]) {width:100%;padding:10px;border:1px solid #c7d6cd;border-radius:8px}
+.form fieldset {display:flex;gap:18px;border:1px solid #dce7df;border-radius:8px}
+.form fieldset label {display:block}
+.reviewLine {border-bottom:1px solid #e3ece5;padding-block:8px;font-size:13px;flex-wrap:wrap}
+.reviewLine .stepper {width:110px}
+@media(max-width:900px){
+  .heroInner {align-items:flex-start;flex-direction:column}
+  .columns {grid-template-columns:minmax(0,1fr) 290px;gap:12px}
+  .tableHead,.row {grid-template-columns:minmax(0,1fr) 74px 98px;gap:6px}
+}
+@media(max-width:760px){
+  .heroInner,.columns {width:calc(100% - 28px)}
+  .heroInner {padding:23px 0 18px}
+  .tiers {width:100%;gap:6px}
+  .tiers>div {flex:1;padding:7px 9px;font-size:13px}
+  .columns {display:grid;grid-template-columns:1fr;padding:14px 0 90px}
+  .intro {padding:15px 12px}
+  .filters button {padding:6px 9px}
+  .tableHead {display:none}
+  .group {padding-inline:12px;border-top:1px solid #e5ece6}
+  .row {grid-template-columns:minmax(0,1fr) 104px;gap:2px 6px;padding:7px 12px}
+  .product {grid-row:1 / 3;font-size:13px;gap:7px}
+  .price {text-align:center}
+  .stepper button,.stepper input {min-height:36px}
+  .summary {position:static;scroll-margin-top:78px}
+  .mobileBar {display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:35;inset:auto 0 0;background:white;border-top:1px solid #dce7df;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+  .mobileBar .primary {width:auto}
+}

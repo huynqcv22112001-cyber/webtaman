@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Sticker dán túi Chăn Ga Gối">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#F6EFE7" />
+      <stop offset="100%" stop-color="#EDE3D8" />
+    </radialGradient>
+    <linearGradient id="stickerSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFD7F5" />
+      <stop offset="52%" stop-color="#ECE7FA" />
+      <stop offset="100%" stop-color="#D9E8F8" />
+    </linearGradient>
+    <linearGradient id="quiltBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C2D8F2" />
+      <stop offset="100%" stop-color="#9BBBE4" />
+    </linearGradient>
+    <linearGradient id="quiltLilac" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7C8F0" />
+      <stop offset="100%" stop-color="#B9A5DF" />
+    </linearGradient>
+    <linearGradient id="quiltCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="100%" stop-color="#EFE7DB" />
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#7A6552" flood-opacity="0.16" />
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5C4B3B" flood-opacity="0.1" />
+    </filter>
+    <clipPath id="stickerInnerClip">
+      <rect x="118" y="218" width="564" height="364" rx="46" />
+    </clipPath>
+  </defs>
+
+  <!-- Warm cream seamless studio backdrop matching companion accessory photos -->
+  <rect width="800" height="800" fill="url(#studioBg)" />
+
+  <!-- Subtle die-cut vinyl sticker with white border -->
+  <g filter="url(#cardShadow)">
+    <rect x="102" y="202" width="596" height="396" rx="58" fill="#FFFFFF" />
+  </g>
+
+  <!-- Inner illustrated sticker face -->
+  <g clip-path="url(#stickerInnerClip)">
+    <rect x="118" y="218" width="564" height="364" rx="46" fill="url(#stickerSky)" />
+
+    <!-- Soft dreamy clouds -->
+    <ellipse cx="205" cy="340" rx="110" ry="42" fill="#FFFFFF" fill-opacity="0.55" />
+    <ellipse cx="615" cy="355" rx="95" ry="38" fill="#FFFFFF" fill-opacity="0.5" />
+
+    <!-- Pastel crescent moon & twinkling stars -->
+    <path
+      d="M196 250a30 30 0 1 0 38 38 24 24 0 1 1-38-38Z"
+      fill="#FBE48F"
+      stroke="#D5AE48"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <path d="M254 252l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#FFF7C8" />
+    <circle cx="628" cy="264" r="5" fill="#FFF7C8" />
+    <circle cx="648" cy="286" r="3.5" fill="#FFFFFF" fill-opacity="0.85" />
+    <circle cx="158" cy="312" r="4" fill="#FFF7C8" />
+
+    <!-- Floor shelf / soft bedding surface -->
+    <rect x="118" y="486" width="564" height="100" fill="#F6F2FB" />
+    <line x1="118" y1="486" x2="682" y2="486" stroke="#D5CBE8" stroke-width="3" />
+
+    <!-- Stacked folded quilts & vacuum bags on the right -->
+    <g stroke="#514A75" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Bottom lilac quilt -->
+      <rect x="424" y="470" width="218" height="58" rx="18" fill="url(#quiltLilac)" />
+      <path d="M446 499h174" stroke="#9B85C9" stroke-width="3" stroke-dasharray="10 8" />
+      <!-- Middle blue quilted blanket -->
+      <rect x="438" y="416" width="200" height="56" rx="18" fill="url(#quiltBlue)" />
+      <path d="M460 444h156" stroke="#7FA3D4" stroke-width="3" stroke-dasharray="10 8" />
+      <!-- Top cream folded blanket -->
+      <rect x="454" y="366" width="176" height="52" rx="17" fill="url(#quiltCream)" />
+      <path d="M484 366v52M538 366v52M592 366v52" stroke="#D8CEBF" stroke-width="2.5" />
+      <!-- Cute teal vacuum bag ribbon / valve accent on stack -->
+      <circle cx="606" cy="384" r="9" fill="#FFFFFF" stroke="#5EA6C7" stroke-width="3" />
+      <circle cx="606" cy="384" r="3.5" fill="#5EA6C7" stroke="none" />
+    </g>
+
+    <!-- Cute sleepy fluffy white puppy hugging a puffy pillow on the left -->
+    <g stroke="#4B446C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Puppy fluffy ears -->
+      <ellipse cx="204" cy="414" rx="28" ry="38" transform="rotate(14 204 414)" fill="#FFFDF8" />
+      <ellipse cx="322" cy="412" rx="28" ry="38" transform="rotate(-14 322 412)" fill="#FFFDF8" />
+      <!-- Puppy fluffy head -->
+      <path
+        d="M210 426c-6-36 16-66 53-66s59 30 53 66c-4 28-26 42-53 42s-49-14-53-42Z"
+        fill="#FFFFFF"
+      />
+      <!-- Fluffy tuft on top -->
+      <path d="M248 363c5-12 18-13 24-4 6-7 16-4 16 6" fill="#FFFFFF" />
+      <!-- Closed happy sleepy eyes -->
+      <path d="M236 414c5 6 14 6 19 0" fill="none" stroke-width="3.8" />
+      <path d="M273 414c5 6 14 6 19 0" fill="none" stroke-width="3.8" />
+      <!-- Rosy cheeks -->
+      <ellipse cx="228" cy="426" rx="10" ry="6" fill="#F9B8C6" stroke="none" />
+      <ellipse cx="298" cy="426" rx="10" ry="6" fill="#F9B8C6" stroke="none" />
+      <!-- Tiny nose and sweet smile -->
+      <ellipse cx="263" cy="424" rx="5.5" ry="4" fill="#4B446C" stroke="none" />
+      <path d="M255 433c4 4 12 4 16 0" fill="none" stroke-width="3.2" />
+
+      <!-- Cozy plump pillow hugged by puppy -->
+      <path
+        d="M178 468c0-20 22-30 98-30s98 10 98 30v40c0 20-22 30-98 30s-98-10-98-30v-40Z"
+        fill="#FFFBF4"
+      />
+      <path d="M204 452c44-8 100-8 144 0" fill="none" stroke="#E4DACB" stroke-width="3" />
+
+      <!-- Two little paws resting over the pillow -->
+      <ellipse cx="230" cy="450" rx="18" ry="13" fill="#FFFFFF" />
+      <ellipse cx="296" cy="450" rx="18" ry="13" fill="#FFFFFF" />
+    </g>
+
+    <!-- Bold playful sticker title: CHĂN - GA - GỐI -->
+    <g text-anchor="middle" font-family="'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-weight="800">
+      <text
+        x="436"
+        y="314"
+        font-size="48"
+        letter-spacing="1.5"
+        fill="#FFFFFF"
+        stroke="#FFFFFF"
+        stroke-width="14"
+        stroke-linejoin="round"
+      >
+        CHĂN · GA · GỐI
+      </text>
+      <text
+        x="436"
+        y="314"
+        font-size="48"
+        letter-spacing="1.5"
+        fill="#2C2B68"
+      >
+        CHĂN · GA · GỐI
+      </text>
+    </g>
+
+    <!-- Subtle decorative ribbon badge bottom center -->
+    <rect x="298" y="536" width="204" height="28" rx="14" fill="#174E3B" fill-opacity="0.1" />
+    <text
+      x="400"
+      y="555"
+      text-anchor="middle"
+      font-family="'Be Vietnam Pro', system-ui, sans-serif"
+      font-size="15"
+      font-weight="700"
+      letter-spacing="1.4"
+      fill="#4D4875"
+    >
+      TÂM AN · PHÂN LOẠI TÚI
+    </text>
+  </g>
+</svg>

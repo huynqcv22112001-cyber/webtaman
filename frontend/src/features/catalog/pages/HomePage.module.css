@@ -1,0 +1,1039 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg, #f6f9f6);
+}
+
+/* ============================================================================
+   HERO BANNER — Full-bleed deep forest green transitioning to sunlit bedroom
+   ============================================================================ */
+.heroBanner {
+  position: relative;
+  width: 100%;
+  background-color: #123d2e;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .heroBanner {
+    min-height: 396px;
+  }
+}
+
+.heroPhotoLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroPhotoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 20%;
+  display: block;
+}
+
+@media (min-width: 960px) {
+  .heroPhotoImg {
+    object-position: right 18%;
+  }
+}
+
+.heroGradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 56, 42, 0.92) 0%,
+    rgba(16, 56, 42, 0.84) 55%,
+    rgba(16, 56, 42, 0.7) 100%
+  );
+}
+
+@media (min-width: 820px) {
+  .heroGradientOverlay {
+    background: linear-gradient(
+      90deg,
+      #123d2e 0%,
+      #123d2e 37%,
+      rgba(18, 61, 46, 0.93) 47%,
+      rgba(18, 61, 46, 0.56) 58%,
+      rgba(18, 61, 46, 0.12) 70%,
+      rgba(18, 61, 46, 0) 82%
+    );
+  }
+}
+
+.heroContainer {
+  position: relative;
+  z-index: 1;
+  padding-block: 42px 46px;
+}
+
+@media (min-width: 960px) {
+  .heroContainer {
+    padding-block: 52px 56px;
+  }
+}
+
+.heroCopy {
+  max-width: 590px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-full, 9999px);
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e6f3ec;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.heroLead {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #d6e7de;
+  max-width: 56ch;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.heroPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-full, 9999px);
+  background-color: #ffffff;
+  color: #123d2e;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast, 150ms ease),
+    transform var(--transition-fast, 150ms ease);
+}
+
+.heroPrimaryBtn:hover {
+  background-color: #edf5f0;
+  color: #103527;
+}
+
+.heroSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(18, 61, 46, 0.32);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast, 150ms ease),
+    border-color var(--transition-fast, 150ms ease);
+}
+
+.heroSecondaryBtn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+}
+
+/* ============================================================================
+   SHARED SECTION BANDS
+   ============================================================================ */
+.band {
+  padding-block: 40px 44px;
+  scroll-margin-top: 72px;
+}
+
+@media (min-width: 960px) {
+  .band {
+    padding-block: 48px 52px;
+  }
+}
+
+.bandBordered {
+  border-top: 1px solid #e6efe8;
+}
+
+.guideBand {
+  padding-bottom: 56px;
+}
+
+.sectionHeaderBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #133b2d;
+}
+
+.sectionSubtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-muted, #52675d);
+}
+
+/* ============================================================================
+   SECTION 2: 5 COMBO THEO NHU CẦU
+   ============================================================================ */
+.comboGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(236px, 76vw);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #c7d5cb transparent;
+}
+
+.comboGrid > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .comboGrid {
+    grid-auto-columns: minmax(228px, 34vw);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 960px) {
+  .comboGrid {
+    grid-auto-flow: row;
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .comboGrid {
+    gap: 16px;
+  }
+}
+
+.comboCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e4ece6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(19, 59, 45, 0.035);
+  transition:
+    border-color var(--transition-fast, 150ms ease),
+    box-shadow var(--transition-fast, 150ms ease),
+    transform var(--transition-fast, 150ms ease);
+}
+
+.comboCard:hover {
+  border-color: #bfd0c5;
+  box-shadow: 0 8px 22px rgba(19, 59, 45, 0.075);
+}
+
+.comboMedia {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #efeae3;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.comboCard:hover .cardImg {
+  transform: scale(1.03);
+}
+
+.mediaFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #61746a;
+}
+
+.comboBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 14px 16px;
+}
+
+.comboTitle {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #143a2c;
+}
+
+.cardTitleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardTitleLink:hover {
+  color: var(--color-brand, #174e3b);
+}
+
+.comboSubtitle {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #5c7167;
+}
+
+.comboSpecList {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comboSpecItem {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #31483e;
+}
+
+.specBullet {
+  color: #688074;
+  flex-shrink: 0;
+}
+
+.specSizeLink {
+  color: #174e3b;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(23, 78, 59, 0.55);
+}
+
+.specSizeLink:hover {
+  color: #0e3528;
+  text-decoration-color: #0e3528;
+}
+
+.specSizeUnderline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.comboFallbackSpec {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+  color: #31483e;
+}
+
+.comboPumpLine {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #143a2c;
+}
+
+/* Shared Card Footer (Divider + Price + Full-Width Forest Pill CTA) */
+.cardFooter {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #eef3ef;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.priceValue {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #143b2d;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricePending {
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: #687b72;
+}
+
+.cardCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full, 9999px);
+  border: 0;
+  background-color: var(--color-brand, #174e3b);
+  color: #ffffff;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast, 150ms ease),
+    transform var(--transition-fast, 150ms ease);
+}
+
+.cardCtaBtn:hover:not(:disabled) {
+  background-color: var(--color-brand-hover, #103a2b);
+  color: #ffffff;
+}
+
+.cardCtaBtn:disabled {
+  background-color: #c8d4cc;
+  color: #4f635a;
+  cursor: not-allowed;
+}
+
+.cardCtaBtnAdded {
+  background-color: #167a48;
+}
+
+.cardCtaBtnAdded:hover:not(:disabled) {
+  background-color: #13683d;
+}
+
+.cardCtaBtnMuted {
+  background-color: #e6eee8;
+  color: #485e53;
+}
+
+.cardCtaBtnMuted:hover {
+  background-color: #d9e5dc;
+  color: #174e3b;
+}
+
+/* ============================================================================
+   SECTION 3: TÚI LẺ (Header + Arrows + Need Chips + 5+1 Horizontal Track)
+   ============================================================================ */
+.bagsHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.carouselArrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid #d2ddd6;
+  background-color: #ffffff;
+  color: #8b9d94;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast, 150ms ease),
+    border-color var(--transition-fast, 150ms ease),
+    color var(--transition-fast, 150ms ease);
+}
+
+.arrowBtn:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.arrowBtnActive {
+  background-color: var(--color-brand, #174e3b);
+  border-color: var(--color-brand, #174e3b);
+  color: #ffffff;
+}
+
+.arrowBtnActive:hover {
+  background-color: var(--color-brand-hover, #103a2b);
+  border-color: var(--color-brand-hover, #103a2b);
+}
+
+.needBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 20px;
+  scroll-margin-top: 88px;
+}
+
+.needBarLabel {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #143a2c;
+  white-space: nowrap;
+}
+
+.needChipList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.needChip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid #dce6df;
+  background-color: #ffffff;
+  color: #4f645a;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast, 150ms ease),
+    border-color var(--transition-fast, 150ms ease),
+    color var(--transition-fast, 150ms ease),
+    box-shadow var(--transition-fast, 150ms ease);
+}
+
+.needChip:hover {
+  border-color: #a9bfb2;
+  background-color: #fbfdfb;
+}
+
+.needChipActive {
+  border-color: var(--color-brand, #174e3b);
+  background-color: #e8f3ed;
+  color: #123d2e;
+  box-shadow: 0 0 0 1px rgba(23, 78, 59, 0.2);
+}
+
+.needChipTitle {
+  font-weight: 700;
+  color: #143a2c;
+}
+
+.needChipDot {
+  color: #8ba095;
+}
+
+.needChipSizes {
+  font-variant-numeric: tabular-nums;
+  color: #556a60;
+}
+
+.needChipActive .needChipSizes {
+  color: #174e3b;
+  font-weight: 500;
+}
+
+.needClearBtn {
+  border: 0;
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-brand, #174e3b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Horizontal scrollable single-bag track — 5 visible + 6th peeking on desktop */
+.bagCarousel {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #93a79c #e3ebe5;
+}
+
+.bagCarousel::-webkit-scrollbar {
+  height: 5px;
+}
+
+.bagCarousel::-webkit-scrollbar-track {
+  background-color: #e3ebe5;
+  border-radius: 9999px;
+}
+
+.bagCarousel::-webkit-scrollbar-thumb {
+  background-color: #92a69b;
+  border-radius: 9999px;
+}
+
+.bagCard {
+  flex: 0 0 228px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e4ece6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(19, 59, 45, 0.035);
+  transition:
+    opacity 200ms ease,
+    border-color var(--transition-fast, 150ms ease),
+    box-shadow var(--transition-fast, 150ms ease);
+}
+
+@media (min-width: 960px) {
+  .bagCarousel {
+    gap: 12px;
+  }
+
+  .bagCard {
+    flex: 0 0 calc((100% - 60px) / 5.36);
+    min-width: 168px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .bagCarousel {
+    gap: 16px;
+  }
+
+  .bagCard {
+    flex: 0 0 calc((100% - 80px) / 5.38);
+    min-width: 196px;
+  }
+}
+
+.bagCard:hover {
+  border-color: #b7cabe;
+  box-shadow: 0 8px 22px rgba(19, 59, 45, 0.075);
+}
+
+.bagCardHighlighted {
+  border-color: var(--color-brand, #174e3b);
+  box-shadow: 0 0 0 2px rgba(23, 78, 59, 0.16);
+}
+
+.bagCardDimmed {
+  opacity: 0.44;
+}
+
+.bagCardDimmed:hover {
+  opacity: 0.82;
+}
+
+.bagMedia {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: #eae3da;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bagModelImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.bagCard:hover .bagModelImg {
+  transform: scale(1.025);
+}
+
+.matchBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 10px;
+  border-radius: var(--radius-full, 9999px);
+  background-color: #174e3b;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(18, 61, 46, 0.25);
+}
+
+.bagBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 13px 15px;
+}
+
+.bagTitle {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #143a2c;
+}
+
+.suitableBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.suitableHeading {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #264337;
+}
+
+.suitableGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 6px;
+}
+
+.suitableItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.suitableIconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 44px;
+}
+
+.suitableIconSvg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.suitableLabel {
+  font-size: 0.71875rem;
+  line-height: 1.25;
+  color: #4f645a;
+}
+
+.bagFallbackDesc {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #556a60;
+}
+
+.previewBagCard {
+  background-color: #fbfdfb;
+}
+
+.previewBagSubtitle {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: #5c7167;
+}
+
+.previewBagTag {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6b7f75;
+}
+
+/* ============================================================================
+   SECTION 4: PHỤ KIỆN HÚT CHÂN KHÔNG (5-Column Grid)
+   ============================================================================ */
+.accessoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .accessoryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 960px) {
+  .accessoryGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .accessoryGrid {
+    gap: 16px;
+  }
+}
+
+.accessoryCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e4ece6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(19, 59, 45, 0.035);
+  transition:
+    border-color var(--transition-fast, 150ms ease),
+    box-shadow var(--transition-fast, 150ms ease);
+}
+
+.accessoryCard:hover {
+  border-color: #b7cabe;
+  box-shadow: 0 8px 22px rgba(19, 59, 45, 0.075);
+}
+
+.accessoryMedia {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-studio-warm, #f2eae2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.accessoryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.accessoryCard:hover .accessoryImg {
+  transform: scale(1.03);
+}
+
+.accessoryBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 14px 16px;
+}
+
+.accessoryTitle {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #143a2c;
+}
+
+/* ============================================================================
+   SECTION 5: HƯỚNG DẪN SỬ DỤNG (4-Step Editorial Cards)
+   ============================================================================ */
+.guideGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .guideGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .guideGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.guideCard {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e4ece6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(19, 59, 45, 0.035);
+}
+
+.guideMedia {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #ede6dc;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.guideImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.guideBody {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guideHeadingRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.stepBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full, 9999px);
+  background-color: var(--color-brand, #174e3b);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.guideStepTitle {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #143a2c;
+}
+
+.guideStepDesc {
+  margin: 0;
+  padding-left: 33px;
+  font-size: 0.84375rem;
+  line-height: 1.55;
+  color: #53685e;
+}
+
+.offlineHint {
+  margin: 22px 0 0;
+  font-size: 0.8125rem;
+  color: #70847a;
+}
+
+/* Loading skeleton */
+.skeletonCard {
+  min-height: 360px;
+  border-radius: 14px;
+  border: 1px solid #e4ece6;
+  background: linear-gradient(90deg, #eff4f0 25%, #f8fbf8 50%, #eff4f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.warranty { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; padding:14px 20px; background:#e8f1e8; color:var(--color-brand); font-size:14px }
+.giftProgress { padding:8px 0; color:var(--color-brand); font-weight:600; font-size:14px }
+.reviewGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px }
+.reviewGrid figure { margin:0; padding:12px; border:1px solid var(--color-border); border-radius:12px }
+.reviewGrid img { width:100%; aspect-ratio:4/3; object-fit:cover }
+.reviewGrid blockquote { margin:12px 0 }

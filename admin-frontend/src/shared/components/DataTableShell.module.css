@@ -1,0 +1,177 @@
+.shell {
+  width: 100%;
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-xs);
+  overflow: hidden;
+  contain: layout style;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+}
+
+.bodyWrap {
+  position: relative;
+  min-height: 220px;
+}
+
+.contentEnter {
+  animation: table-content-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes table-content-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.refreshTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--admin-accent-soft);
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.refreshBar {
+  width: 38%;
+  height: 100%;
+  background-color: var(--admin-accent);
+  transform-origin: left center;
+  animation: table-refresh-slide 1s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes table-refresh-slide {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+.dimmed {
+  opacity: 0.68;
+  transition: opacity 120ms ease;
+}
+
+.scrollArea {
+  width: 100%;
+  overflow-x: auto;
+  transition: opacity 120ms ease;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--admin-text-base);
+}
+
+.table thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: var(--admin-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--admin-ink-muted);
+  background-color: var(--admin-surface-subtle);
+  border-bottom: 1px solid var(--admin-border);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--admin-border);
+  color: var(--admin-ink);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background-color 130ms ease;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+.alignRight {
+  text-align: right !important;
+}
+
+.stateBox {
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 120ms ease;
+}
+
+.stateTitle {
+  font-size: var(--admin-text-md);
+  font-weight: 700;
+  color: var(--admin-ink);
+}
+
+.stateDesc {
+  font-size: var(--admin-text-sm);
+  color: var(--admin-ink-muted);
+  max-width: 48ch;
+}
+
+/* GPU-composited opacity pulse instead of main-thread background-position shimmer */
+.skeletonRow {
+  height: 14px;
+  border-radius: 6px;
+  background-color: #E2E8F0;
+  animation: table-pulse 1.2s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes table-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+  font-size: var(--admin-text-sm);
+  color: var(--admin-ink-muted);
+}

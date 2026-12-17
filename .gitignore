@@ -1,0 +1,47 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+infra/.env
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.user
+*.suo
+
+# .NET / C#
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+*.trx
+*.coverage
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/*.local
+admin-frontend/node_modules/
+admin-frontend/dist/
+admin-frontend/dist-ssr/
+admin-frontend/.vite/
+admin-frontend/*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Logs
+logs/
+*.log
+
+# Local uploaded media files
+storage/uploads/*
+!storage/uploads/products/
+storage/uploads/products/*
+!storage/uploads/products/.gitkeep
