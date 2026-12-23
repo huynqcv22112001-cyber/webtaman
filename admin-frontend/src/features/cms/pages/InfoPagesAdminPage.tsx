@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { adminApi, adminQueryKeys, ApiError, invalidateQueryKey } from '@/shared/api';
 import {
   Alert,
@@ -15,7 +14,6 @@ import {
   RefreshIcon,
   TrashIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type { AdminInfoPageDto, InfoPageSectionData, UpsertInfoPageRequest } from '@/shared/types';
 import { PREVIEW_INFO_PAGES } from '../data/defaultCmsData';
 import styles from '../styles/CmsAdmin.module.css';
@@ -75,9 +73,6 @@ function moveItem<T>(list: T[], index: number, delta: -1 | 1): T[] {
 }
 
 export function InfoPagesAdminPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
-
   const [pages, setPages] = useState<AdminInfoPageDto[]>(PREVIEW_INFO_PAGES);
   const [selectedId, setSelectedId] = useState<string | '__new__'>(
     PREVIEW_INFO_PAGES[0]?.id ?? '__new__',
@@ -85,10 +80,10 @@ export function InfoPagesAdminPage() {
   const [draft, setDraft] = useState<UpsertInfoPageRequest>(() =>
     PREVIEW_INFO_PAGES[0] ? toDraft(PREVIEW_INFO_PAGES[0]) : createEmptyInfoPage(10),
   );
-  const [isLoading, setIsLoading] = useState<boolean>(!isPreviewAuth);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(isPreviewAuth);
+  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{
     tone: 'success' | 'warning' | 'danger' | 'info';
     title: string;
@@ -96,13 +91,6 @@ export function InfoPagesAdminPage() {
   } | null>(null);
 
   const loadPages = useCallback(async () => {
-    if (isPreviewAuth) {
-      setPages(PREVIEW_INFO_PAGES);
-      setIsUsingPreview(true);
-      setIsLoading(false);
-      return;
-    }
-
     setIsLoading(true);
     setFeedback(null);
     try {
@@ -127,15 +115,12 @@ export function InfoPagesAdminPage() {
       setFeedback({
         tone: 'info',
         title: 'Đang hiển thị danh sách khung',
-        detail:
-          error instanceof ApiError
-            ? `API phản hồi HTTP ${error.status || 'OFFLINE'}. Đăng nhập để quản lý trang thông tin.`
-            : 'Chưa kết nối Store.Admin.Api.',
+        detail: error instanceof ApiError ? error.message : 'Không thể tải dữ liệu từ máy chủ.',
       });
     } finally {
       setIsLoading(false);
     }
-  }, [isPreviewAuth]);
+  }, []);
 
   useEffect(() => {
     void loadPages();
@@ -165,8 +150,8 @@ export function InfoPagesAdminPage() {
     if (isUsingPreview) {
       setFeedback({
         tone: 'warning',
-        title: 'Cần đăng nhập quản trị',
-        detail: 'Hãy đăng nhập API để tạo hoặc sửa trang thông tin/hướng dẫn.',
+        title: 'Chưa thể lưu thay đổi',
+        detail: 'Hãy tải lại dữ liệu từ máy chủ trước khi chỉnh sửa.',
       });
       return;
     }
@@ -214,7 +199,7 @@ export function InfoPagesAdminPage() {
       setFeedback({
         tone: 'success',
         title: selectedId === '__new__' ? 'Đã tạo trang thông tin mới' : 'Đã lưu thay đổi trang',
-        detail: `Trang /thong-tin/${saved.slug} đã được cập nhật ngay trên cửa hàng (:5173).`,
+        detail: `Trang /thong-tin/${saved.slug} đã được cập nhật ngay trên cửa hàng.`,
       });
     } catch (error: unknown) {
       setFeedback({
@@ -309,11 +294,9 @@ export function InfoPagesAdminPage() {
           description={feedback.detail}
           action={
             isUsingPreview ? (
-              <Link to="/dang-nhap">
-                <Button variant="secondary" size="sm">
-                  Đăng nhập
-                </Button>
-              </Link>
+              <Button variant="secondary" size="sm" onClick={() => void loadPages()}>
+                Thử tải lại
+              </Button>
             ) : undefined
           }
         />
@@ -477,7 +460,7 @@ export function InfoPagesAdminPage() {
                   checked={draft.isPublished}
                   onChange={(e) => setDraft((prev) => ({ ...prev, isPublished: e.target.checked }))}
                 />
-                <span>Công bố trang này trên cửa hàng (:5173)</span>
+                <span>Công bố trang này trên cửa hàng</span>
               </label>
             </div>
           </Panel>

@@ -1,4 +1,10 @@
-export { ApiError, httpClient, type HttpRequestOptions } from './httpClient';
+export {
+  ADMIN_SESSION_EXPIRED,
+  ApiError,
+  cancelAdminRequests,
+  httpClient,
+  type HttpRequestOptions,
+} from './httpClient';
 export { adminApi } from './adminApi';
 export {
   adminQueryKeys,

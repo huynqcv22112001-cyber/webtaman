@@ -1,6 +1,7 @@
 import { WholesalePage } from '@/features/wholesale/WholesalePage';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { HomePage, ProductDetailPage, ProductShowcasePage } from '@/features/catalog';
+import { ProductQrPage } from '@/features/catalog/pages/ProductQrPage';
 import { CartPage } from '@/features/cart';
 import { CheckoutReviewPage, OrderSuccessPage, ShippingPage } from '@/features/checkout';
 import { OrderTrackingPage } from '@/features/tracking';
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       { path: 'mua-si', element: <WholesalePage /> },
       { path: 'mua-si/dat-hang', element: <WholesalePage checkout /> },
       { path: 'thong-tin/mua-si', element: <Navigate replace to="/mua-si" /> },
+      { path: 'qr/:productId', element: <ProductQrPage /> },
       {
         path: 'san-pham',
         element: <ProductShowcasePage />,

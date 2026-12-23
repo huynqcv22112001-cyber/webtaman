@@ -117,6 +117,7 @@ export const SHIPMENT_DELIVERY_STATUS_META: Record<
   ShipmentDeliveryStatus,
   { label: string; tone: BadgeTone }
 > = {
+  WaybillPending: { label: 'Đang tạo vận đơn', tone: 'warning' },
   WaybillCreated: { label: 'Đã tạo vận đơn', tone: 'info' },
   PickedUp: { label: 'Hãng đã lấy hàng', tone: 'info' },
   InTransit: { label: 'Đang trung chuyển', tone: 'warning' },

@@ -1,0 +1,68 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "taman-store",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  "routes": [
+    {
+      "pattern": "baobitaman.asia",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "../../frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/uploads/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "taman-db",
+      "database_id": "78e7c5c8-63ab-456f-a437-27e5fadd477c",
+      "migrations_dir": "../../packages/core/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MEDIA_KV",
+      "id": "791675d019774bd19a1bcc31bb3cd3de"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/2 * * * *"]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "STORE_GIFT_SINGLE_BAG_THRESHOLD": "6",
+    "STORE_GIFT_PRODUCT_SKU": "PUMP-HAND",
+    "STORE_GIFT_ALLOW_MULTIPLE": "false",
+    "STORE_SHIPPING_FLAT_FEE_VND": "30000",
+    "STORE_SHIPPING_IS_SAMPLE_FEE": "true",
+    "STORE_PAYMENTS_ENABLE_COD": "true",
+    "STORE_PAYMENTS_ENABLE_VIETQR": "true",
+    "VIETQR_IMAGE_BASE_URL": "https://img.vietqr.io/image",
+    "VIETQR_TEMPLATE": "compact2",
+    "PAYOS_ENABLED": "false",
+    "PAYOS_BASE_URL": "https://api-merchant.payos.vn",
+    "PAYOS_RETURN_URL": "https://baobitaman.asia/tra-cuu-don",
+    "PAYOS_CANCEL_URL": "https://baobitaman.asia/tra-cuu-don",
+    "NHANH_ENABLED": "true",
+    "NHANH_BASE_URL": "https://open.nhanh.vn",
+    "NHANH_API_VERSION": "2.0",
+    "NHANH_USE_SANDBOX_SIMULATION": "true",
+    "META_GRAPH_VERSION": "v25.0"
+  }
+}

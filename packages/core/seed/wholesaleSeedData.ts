@@ -1,0 +1,226 @@
+import type { WholesaleGroupData } from '../src/contracts/cmsAndWholesaleDtos.ts';
+import {
+  WHOLESALE_SETTING_DEFAULT_ID,
+  type NewWholesaleProductRow,
+  type NewWholesaleSettingRow,
+  type NewWholesaleTierRow,
+} from '../src/db/schema.ts';
+import { SEED_TIMESTAMP_UTC } from './storefrontDefaults.ts';
+
+export function createDefaultWholesaleGroups(): WholesaleGroupData[] {
+  return [
+    { id: 'zip', label: 'Túi khóa zip', title: 'Túi hút chân không khóa zip', sortOrder: 1 },
+    { id: 'hanging', label: 'Túi dạng treo', title: 'Túi hút chân không dạng treo', sortOrder: 2 },
+    { id: 'accessory', label: 'Phụ kiện', title: 'Phụ kiện dùng tại tiệm', sortOrder: 3 },
+  ];
+}
+
+export function createDefaultWholesaleSetting(): NewWholesaleSettingRow {
+  return {
+    id: WHOLESALE_SETTING_DEFAULT_ID,
+    heroEyebrow: 'TÂM AN · KÊNH TIỆM GIẶT LÀ',
+    heroTitle: 'Đặt sỉ cho tiệm giặt là',
+    heroSubtitle: 'Chọn nhiều cỡ túi và phụ kiện trong cùng một đơn.',
+    catalogHeading: 'Chọn sản phẩm',
+    catalogSubtitle: 'Số lượng của các cỡ túi và phụ kiện được cộng chung để xét mốc.',
+    priceColumnLabel: 'Đơn giá mẫu',
+    cartEyebrow: 'ĐƠN HÀNG',
+    cartTitle: 'Giỏ sỉ',
+    shippingFeeLabel: 'Phí giao mẫu',
+    totalSubLabel: 'Giá mô phỏng',
+    footnote: 'Đơn giá và phí giao dùng để minh họa. Bảng giá thực tế chờ duyệt.',
+    checkoutEyebrow: 'ĐẶT SỈ · BẢN THỬ',
+    checkoutNotice: 'Vui lòng dùng thông tin tiệm mẫu để thử luồng đặt sỉ.',
+    paymentBadgesJson: JSON.stringify(['VietQR', 'COD']),
+    groupsJson: JSON.stringify(createDefaultWholesaleGroups()),
+    updatedAtUtc: SEED_TIMESTAMP_UTC,
+  };
+}
+
+export function createDefaultWholesaleTiers(): NewWholesaleTierRow[] {
+  return [
+    {
+      id: '60000000-0000-0000-0000-000000000001',
+      tierKey: 'tier-1',
+      label: 'Mốc 1',
+      rangeLabel: '10–29 sản phẩm',
+      description: 'Mốc 1 · Phí giao cố định dự kiến',
+      minQuantity: 10,
+      shippingFeeVnd: 25_000,
+      isFreeShipping: false,
+      noticeReached: 'Đã đạt Mốc 1.',
+      sortOrder: 1,
+      isActive: true,
+      updatedAtUtc: SEED_TIMESTAMP_UTC,
+    },
+    {
+      id: '60000000-0000-0000-0000-000000000002',
+      tierKey: 'tier-2',
+      label: 'Mốc 2',
+      rangeLabel: 'Từ 30 sản phẩm',
+      description: 'Mốc 2 · Dự kiến miễn phí giao',
+      minQuantity: 30,
+      shippingFeeVnd: 0,
+      isFreeShipping: true,
+      noticeReached: 'Đã đạt Mốc 2 · Miễn phí giao mẫu.',
+      sortOrder: 2,
+      isActive: true,
+      updatedAtUtc: SEED_TIMESTAMP_UTC,
+    },
+  ];
+}
+
+function makeWholesaleProduct(
+  id: string,
+  sku: string,
+  groupId: string,
+  name: string,
+  unit: string,
+  imageUrl: string,
+  tier1Price: number,
+  tier2Price: number,
+  sortOrder: number,
+): NewWholesaleProductRow {
+  return {
+    id,
+    sku,
+    groupId,
+    name,
+    unit,
+    imageUrl,
+    defaultPriceVnd: tier1Price,
+    tierPricesJson: JSON.stringify({
+      'tier-1': tier1Price,
+      'tier-2': tier2Price,
+    }),
+    sortOrder,
+    isActive: true,
+    updatedAtUtc: SEED_TIMESTAMP_UTC,
+  };
+}
+
+export function createDefaultWholesaleProducts(): NewWholesaleProductRow[] {
+  return [
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000001',
+      'BAG-60X40',
+      'zip',
+      'Túi 40×60 cm',
+      'Tính theo túi',
+      '/images/home/bag-model-40x60.webp',
+      15_000,
+      13_000,
+      1,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000002',
+      'BAG-70X50',
+      'zip',
+      'Túi 50×70 cm',
+      'Tính theo túi',
+      '/images/home/bag-model-50x70.webp',
+      18_000,
+      16_000,
+      2,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000003',
+      'BAG-80X60',
+      'zip',
+      'Túi 60×80 cm',
+      'Tính theo túi',
+      '/images/home/bag-model-60x80.webp',
+      22_000,
+      19_500,
+      3,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000004',
+      'BAG-100X80',
+      'zip',
+      'Túi 80×100 cm',
+      'Tính theo túi',
+      '/images/home/bag-model-80x100.webp',
+      29_000,
+      26_000,
+      4,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000005',
+      'HANG-70X90',
+      'hanging',
+      'Túi treo 70×90 cm',
+      'Tính theo túi',
+      '/images/home/bag-hanging.webp',
+      40_000,
+      36_000,
+      5,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000006',
+      'HANG-70X110',
+      'hanging',
+      'Túi treo 70×110 cm',
+      'Tính theo túi',
+      '/images/home/bag-hanging.webp',
+      46_000,
+      42_000,
+      6,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000007',
+      'PUMP-HAND',
+      'accessory',
+      'Bơm tay',
+      'Tính theo cái',
+      '/images/home/acc-hand-pump.webp',
+      15_000,
+      13_000,
+      7,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000008',
+      'PUMP-ELECTRIC',
+      'accessory',
+      'Bơm điện',
+      'Tính theo cái',
+      '/images/home/acc-electric-pump.webp',
+      52_000,
+      47_000,
+      8,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000009',
+      'SCENT-10',
+      'accessory',
+      'Túi thơm',
+      'Gói 10 túi',
+      '/images/home/acc-scent-sachet.webp',
+      12_000,
+      10_000,
+      9,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000010',
+      'DRY-10',
+      'accessory',
+      'Túi hút ẩm',
+      'Gói 10 túi',
+      '/images/home/acc-desiccant.webp',
+      12_000,
+      10_000,
+      10,
+    ),
+    makeWholesaleProduct(
+      '70000000-0000-0000-0000-000000000011',
+      'PATCH-10',
+      'accessory',
+      'Miếng vá túi',
+      'Gói 10 miếng',
+      '/images/home/acc-sticker.svg',
+      25_000,
+      22_000,
+      11,
+    ),
+  ];
+}

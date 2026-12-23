@@ -7,16 +7,25 @@ export default defineConfig(({ mode }) => {
   const apiProxyTarget =
     process.env.VITE_API_PROXY_TARGET ||
     env.VITE_API_PROXY_TARGET ||
-    'http://localhost:5000';
+    'http://localhost:8787';
+  const publicSiteUrl = (
+    process.env.VITE_PUBLIC_SITE_URL ||
+    env.VITE_PUBLIC_SITE_URL ||
+    ''
+  ).trim();
+  const storeOrigin = publicSiteUrl ? new URL(publicSiteUrl).origin : '';
 
   return {
     plugins: [react(), {
       name: 'storefront-share-url',
-      transformIndexHtml: html => html.replace('__STORE_ORIGIN__', env.VITE_PUBLIC_SITE_URL ? new URL(env.VITE_PUBLIC_SITE_URL).origin : ''),
+      transformIndexHtml: html => html.replace('__STORE_ORIGIN__', storeOrigin),
     }],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@taman/core/contracts': fileURLToPath(
+          new URL('../packages/core/src/contracts/index.ts', import.meta.url),
+        ),
       },
     },
     build: {

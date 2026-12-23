@@ -4,6 +4,14 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
 
+export const ADMIN_SESSION_EXPIRED = 'admin:session-expired';
+let sessionRequests = new AbortController();
+
+export function cancelAdminRequests() {
+  sessionRequests.abort();
+  sessionRequests = new AbortController();
+}
+
 export interface HttpRequestOptions {
   signal?: AbortSignal;
   headers?: Record<string, string>;
@@ -48,11 +56,11 @@ function defaultStatusMessage(status: number): string {
   if (status === 401) return 'Phiên đăng nhập quản trị chưa được xác thực hoặc đã hết hạn.';
   if (status === 403) return 'Tài khoản quản trị hiện tại không có quyền thực hiện thao tác này.';
   if (status === 404) return 'Không tìm thấy bản ghi tương ứng trên hệ thống.';
-  if (status === 408) return 'Kết nối tới Store.Admin.Api quá thời gian chờ.';
+  if (status === 408) return 'Kết nối tới máy chủ quản trị Tâm An quá thời gian chờ.';
   if (status === 409) return 'Trạng thái bản ghi đã thay đổi hoặc xảy ra xung đột nghiệp vụ.';
   if (status === 429) return 'Tần suất thao tác quá cao. Vui lòng đợi vài giây rồi thử lại.';
-  if (status === 501) return 'Endpoint quản trị đang ở giai đoạn khung (501 Not Implemented) trên Store.Admin.Api.';
-  if (status >= 500) return 'Store.Admin.Api đang gặp sự cố tạm thời. Vui lòng thử lại sau.';
+  if (status === 501) return 'Tính năng quản trị này chưa được kích hoạt trên máy chủ (501 Not Implemented).';
+  if (status >= 500) return 'Máy chủ quản trị Tâm An đang gặp sự cố tạm thời. Vui lòng thử lại sau.';
   return `Yêu cầu không thành công (HTTP ${status}).`;
 }
 
@@ -97,6 +105,7 @@ async function request<T>(
 ): Promise<T> {
   const timeoutMs = options?.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const controller = new AbortController();
+  const session = sessionRequests.signal;
   let timedOut = false;
 
   const onExternalAbort = () => {
@@ -141,10 +150,15 @@ async function request<T>(
       headers,
       body: requestBody,
       credentials: 'include',
-      signal: controller.signal,
+      cache: 'no-store',
+      signal: AbortSignal.any([controller.signal, session]),
     });
 
+    if (response.status === 401 && !session.aborted && !path.startsWith('/api/admin/auth/')) {
+      window.dispatchEvent(new Event(ADMIN_SESSION_EXPIRED));
+    }
     const parsed = await parseBodySafe(response);
+    session.throwIfAborted();
 
     if (!response.ok) {
       const problem = isProblemDetailsLike(parsed) ? parsed : undefined;
@@ -168,7 +182,7 @@ async function request<T>(
 
     if (timedOut) {
       throw new ApiError(
-        'Kết nối tới Store.Admin.Api quá thời gian chờ. Vui lòng thử lại.',
+        'Kết nối tới máy chủ quản trị Tâm An quá thời gian chờ. Vui lòng thử lại.',
         408,
         'REQUEST_TIMEOUT',
         undefined,
@@ -176,12 +190,12 @@ async function request<T>(
       );
     }
 
-    if (options?.signal?.aborted) {
+    if (session.aborted || options?.signal?.aborted) {
       throw error;
     }
 
     throw new ApiError(
-      'Không thể kết nối tới Store.Admin.Api (:5001). Kiểm tra dịch vụ backend hoặc cấu hình proxy.',
+      'Không thể kết nối tới máy chủ quản trị Tâm An. Vui lòng kiểm tra kết nối mạng và thử lại.',
       0,
       'NETWORK_ERROR',
       undefined,

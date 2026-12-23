@@ -24,22 +24,11 @@ import styles from './StockAlertHandleDrawer.module.css';
 
 export type StockHandleMode = 'Import' | 'Export' | 'Adjustment' | 'PricingStatus';
 
-export interface PreviewStockHandleUpdate {
-  productId: string;
-  nextStockQuantity: number;
-  nextLowStockThreshold: number;
-  nextPriceVnd: number | null;
-  nextIsSamplePrice: boolean;
-  nextSaleStatus: ProductSaleStatus;
-}
-
 export interface StockAlertHandleDrawerProps {
   item: AdminStockAlertItemDto;
   initialMode?: StockHandleMode;
-  isUsingPreview: boolean;
   onClose: () => void;
   onHandledLive: () => void;
-  onHandledPreview: (update: PreviewStockHandleUpdate) => void;
 }
 
 function resolveDefaultMode(item: AdminStockAlertItemDto, explicit?: StockHandleMode): StockHandleMode {
@@ -63,10 +52,8 @@ function resolveDefaultQuantity(item: AdminStockAlertItemDto, mode: StockHandleM
 export const StockAlertHandleDrawer = memo(function StockAlertHandleDrawer({
   item,
   initialMode,
-  isUsingPreview,
   onClose,
   onHandledLive,
-  onHandledPreview,
 }: StockAlertHandleDrawerProps) {
   const defaultMode = resolveDefaultMode(item, initialMode);
 
@@ -175,23 +162,6 @@ export const StockAlertHandleDrawer = memo(function StockAlertHandleDrawer({
 
       const roundedPrice = parsedPrice !== null ? Math.round(parsedPrice) : null;
 
-      if (isUsingPreview) {
-        onHandledPreview({
-          productId: item.productId,
-          nextStockQuantity: item.stockQuantity,
-          nextLowStockThreshold: item.lowStockThreshold,
-          nextPriceVnd: roundedPrice,
-          nextIsSamplePrice: isSamplePrice,
-          nextSaleStatus: saleStatus,
-        });
-        setFeedback({
-          tone: 'success',
-          title: 'Đã cập nhật giá & trạng thái (Preview)',
-          detail: `SKU ${item.sku} đã cập nhật trên giao diện khung. Đăng nhập API để lưu vào cơ sở dữ liệu thật.`,
-        });
-        return;
-      }
-
       setIsSubmitting(true);
       try {
         await dailyOperationsApi.quickUpdateProductPricingStatus(item.productId, {
@@ -249,31 +219,6 @@ export const StockAlertHandleDrawer = memo(function StockAlertHandleDrawer({
       thresholdInput.trim() === '' || Number.isNaN(parsedThreshold)
         ? item.lowStockThreshold
         : Math.max(0, parsedThreshold);
-
-    if (isUsingPreview) {
-      let nextSaleStatus = item.saleStatus;
-      if (autoSyncSaleStatus) {
-        if (previewStock.after <= 0 && nextSaleStatus === 'Available') {
-          nextSaleStatus = 'OutOfStock';
-        } else if (previewStock.after > 0 && nextSaleStatus === 'OutOfStock' && (item.priceVnd ?? 0) > 0) {
-          nextSaleStatus = 'Available';
-        }
-      }
-      onHandledPreview({
-        productId: item.productId,
-        nextStockQuantity: previewStock.after,
-        nextLowStockThreshold: normalizedThreshold,
-        nextPriceVnd: item.priceVnd,
-        nextIsSamplePrice: item.isSamplePrice,
-        nextSaleStatus,
-      });
-      setFeedback({
-        tone: 'success',
-        title: 'Đã mô phỏng xử lý tồn kho (Preview)',
-        detail: `Tồn kho ${item.sku}: ${item.stockQuantity} → ${previewStock.after} sp. Đăng nhập API để ghi nhận phiếu kho thật.`,
-      });
-      return;
-    }
 
     setIsSubmitting(true);
     try {

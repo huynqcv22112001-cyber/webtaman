@@ -205,7 +205,7 @@ export const StockAdjustDrawer = memo(function StockAdjustDrawer({
       setFeedback({
         tone: 'warning',
         title: 'Đã cập nhật thử trên chế độ xem trước',
-        detail: `Tồn kho hiển thị ${formatNumberVi(projectedStock)} cái. Đăng nhập quản trị để ghi xuống máy chủ.`,
+        detail: `Tồn kho mô phỏng là ${formatNumberVi(projectedStock)} cái. Hãy tải lại dữ liệu kho trước khi điều chỉnh.`,
       });
       return;
     }

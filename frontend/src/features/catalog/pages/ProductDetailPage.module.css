@@ -204,6 +204,76 @@
   word-break: break-word;
 }
 
+/* Shopee-style rating & sold summary bar under title */
+.socialProofBar {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.9rem;
+  color: #52675d;
+}
+
+.ratingTrigger,
+.reviewCountTrigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 150ms ease;
+}
+
+.ratingTrigger:hover,
+.reviewCountTrigger:hover {
+  color: #154d33;
+}
+
+.ratingAvgText {
+  font-weight: 800;
+  color: #b45309;
+  border-bottom: 1.5px solid #f59e0b;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.noRatingText {
+  font-size: 0.85rem;
+  color: #6b7a72;
+}
+
+.reviewCountTrigger strong,
+.soldStat strong {
+  color: #153528;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.reviewCountTrigger strong {
+  border-bottom: 1px solid #9db2a6;
+}
+
+.soldStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.socialSep {
+  width: 1px;
+  height: 14px;
+  background-color: #d1ddd5;
+  display: inline-block;
+}
+
 .shortDesc {
   margin: 8px 0 0;
   font-size: 0.9375rem;
@@ -746,4 +816,31 @@
   background-color: #eef5f1;
   border-color: #154d33;
   color: #154d33;
+}
+
+.relatedSocialRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78125rem;
+  color: #5b6d64;
+  margin-top: -2px;
+}
+
+.relatedRatingChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  color: #153528;
+}
+
+.relatedStarIcon {
+  color: #f59e0b;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.relatedSocialDot {
+  color: #a6b7ae;
 }

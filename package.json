@@ -1,0 +1,30 @@
+{
+  "name": "taman-cloudflare-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "cf:types": "npm --workspace @taman/store-worker run cf:types && npm --workspace @taman/admin-worker run cf:types",
+    "typecheck": "npm --workspace @taman/core run typecheck && npm --workspace @taman/store-worker run typecheck && npm --workspace @taman/admin-worker run typecheck",
+    "test:core": "npm --workspace @taman/core run test",
+    "test:store": "npm --workspace @taman/store-worker run test",
+    "test:admin": "npm --workspace @taman/admin-worker run test",
+    "test": "npm run test:core && npm run test:store && npm run test:admin",
+    "build:fe": "npm --prefix frontend run build",
+    "build:admin-fe": "npm --prefix admin-frontend run build",
+    "dev:store": "npm --workspace @taman/store-worker run dev",
+    "dev:admin": "npm --workspace @taman/admin-worker run dev",
+    "deploy:store": "npm --workspace @taman/store-worker run deploy",
+    "deploy:admin": "npm --workspace @taman/admin-worker run deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.19",
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "typescript": "^5.8.2",
+    "vitest": "~3.1.1",
+    "wrangler": "^4.10.0"
+  }
+}

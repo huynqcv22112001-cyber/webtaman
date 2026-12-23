@@ -26,10 +26,8 @@ import {
   TruckIcon,
   WarehouseIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type { AdminDashboardSummaryDto } from '@/shared/types';
 import { formatNumberVi, formatVnd } from '@/shared/utils';
-import { PREVIEW_DASHBOARD_SUMMARY } from '@/features/orders/data/previewOrders';
 import {
   dailyOperationsApi,
   dailyOperationsQueryKey,
@@ -37,160 +35,18 @@ import {
 } from '../api/dailyOperationsApi';
 import {
   StockAlertHandleDrawer,
-  type PreviewStockHandleUpdate,
   type StockHandleMode,
 } from '../components/StockAlertHandleDrawer';
 import { StockAlertsSection } from '../components/StockAlertsSection';
 import { TodayRevenueOrdersSection } from '../components/TodayRevenueOrdersSection';
 import { TopItemsTodayPanel } from '../components/TopItemsTodayPanel';
-import { createPreviewDailyOperations } from '../data/previewDailyOperations';
 import type {
   AdminDailyOperationsDto,
   AdminStockAlertItemDto,
 } from '../types/dailyOperations';
 import styles from './DashboardPage.module.css';
 
-function applyPreviewStockUpdate(
-  current: AdminDailyOperationsDto,
-  update: PreviewStockHandleUpdate,
-): AdminDailyOperationsDto {
-  const nextTopItems = current.topItemsToday.map((item) =>
-    item.productId === update.productId
-      ? {
-          ...item,
-          currentStockQuantity: update.nextStockQuantity,
-          lowStockThreshold: update.nextLowStockThreshold,
-          saleStatus: update.nextSaleStatus,
-        }
-      : item,
-  );
-
-  const nextAlertItems: AdminStockAlertItemDto[] = [];
-  for (const item of current.stockAlerts.items) {
-    if (item.productId !== update.productId) {
-      nextAlertItems.push(item);
-      continue;
-    }
-
-    if (update.nextSaleStatus === 'Discontinued') {
-      continue;
-    }
-
-    const stockQty = update.nextStockQuantity;
-    const threshold = update.nextLowStockThreshold;
-    const priceVnd = update.nextPriceVnd;
-    const saleStatus = update.nextSaleStatus;
-    const estimatedValue = (priceVnd ?? 0) * Math.max(0, stockQty);
-    const isPurchasable = saleStatus === 'Available' && (priceVnd ?? 0) > 0 && stockQty > 0;
-
-    if (saleStatus === 'OutOfStock' || stockQty <= 0) {
-      nextAlertItems.push({
-        ...item,
-        stockQuantity: stockQty,
-        lowStockThreshold: threshold,
-        priceVnd,
-        isSamplePrice: update.nextIsSamplePrice,
-        saleStatus,
-        isPurchasable,
-        estimatedStockValueVnd: estimatedValue,
-        alertGroup: 'Shortage',
-        alertType: 'OutOfStock',
-        recommendedAction: 'Restock',
-        suggestedRestockQuantity: Math.max(Math.max(threshold, 5) * 2, 20),
-        reason:
-          stockQty <= 0
-            ? 'Tồn kho bằng 0, sản phẩm đang bị khóa mua trên cửa hàng.'
-            : `Đang gắn trạng thái Tạm hết hàng (tồn hiện tại ${stockQty} sp).`,
-        updatedAtUtc: new Date().toISOString(),
-      });
-      continue;
-    }
-
-    if (stockQty <= threshold) {
-      const targetSafe = Math.max(threshold * 2, threshold + 10);
-      nextAlertItems.push({
-        ...item,
-        stockQuantity: stockQty,
-        lowStockThreshold: threshold,
-        priceVnd,
-        isSamplePrice: update.nextIsSamplePrice,
-        saleStatus,
-        isPurchasable,
-        estimatedStockValueVnd: estimatedValue,
-        alertGroup: 'Shortage',
-        alertType: 'LowStock',
-        recommendedAction: 'Restock',
-        suggestedRestockQuantity: Math.max(targetSafe - stockQty, 10),
-        reason: `Chỉ còn ${stockQty} sp (ngưỡng cảnh báo ≤ ${threshold}).`,
-        updatedAtUtc: new Date().toISOString(),
-      });
-      continue;
-    }
-
-    const isPendingPriceWithStock = saleStatus === 'PendingPrice' || priceVnd === null || priceVnd <= 0;
-    const isHighStock = stockQty >= Math.max(threshold * 3, 40);
-    const isSlowMoving = item.soldLast7Days === 0 && stockQty >= Math.max(threshold * 2, 20);
-
-    if (isPendingPriceWithStock || isHighStock || isSlowMoving) {
-      nextAlertItems.push({
-        ...item,
-        stockQuantity: stockQty,
-        lowStockThreshold: threshold,
-        priceVnd,
-        isSamplePrice: update.nextIsSamplePrice,
-        saleStatus,
-        isPurchasable,
-        estimatedStockValueVnd: estimatedValue,
-        alertGroup: 'Overstock',
-        alertType: 'Overstock',
-        recommendedAction: isPendingPriceWithStock ? 'SetPriceAndOpen' : 'ClearanceOrExport',
-        suggestedRestockQuantity: 0,
-        reason: isPendingPriceWithStock
-          ? `Đang tồn ${stockQty} sp trong kho nhưng chưa duyệt giá mở bán.`
-          : isHighStock
-            ? `Tồn cao ${stockQty} sp · bán ${item.soldLast7Days} sp trong 7 ngày.`
-            : `Chậm luân chuyển: tồn ${stockQty} sp · 0 đơn bán trong 7 ngày qua.`,
-        updatedAtUtc: new Date().toISOString(),
-      });
-    }
-  }
-
-  let outOfStockCount = 0;
-  let lowStockCount = 0;
-  let overstockCount = 0;
-  let overstockUnits = 0;
-  let overstockValueVnd = 0;
-
-  for (const item of nextAlertItems) {
-    if (item.alertType === 'OutOfStock') outOfStockCount += 1;
-    else if (item.alertType === 'LowStock') lowStockCount += 1;
-    else {
-      overstockCount += 1;
-      overstockUnits += item.stockQuantity;
-      overstockValueVnd += item.estimatedStockValueVnd;
-    }
-  }
-
-  return {
-    ...current,
-    topItemsToday: nextTopItems,
-    stockAlerts: {
-      outOfStockCount,
-      lowStockCount,
-      shortageCount: outOfStockCount + lowStockCount,
-      overstockCount,
-      overstockUnits,
-      overstockValueVnd,
-      totalAttentionCount: outOfStockCount + lowStockCount + overstockCount,
-      items: nextAlertItems,
-    },
-  };
-}
-
 export function DashboardPage() {
-  const { status: authStatus, apiHealth } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
-
   const todayDate = getVietnamDateInputValue(0);
   const [selectedDate, setSelectedDate] = useState<string>(todayDate);
 
@@ -201,26 +57,11 @@ export function DashboardPage() {
   const initialDailyOpsCache = getCachedQuery<AdminDailyOperationsDto>(dailyOpsKey);
   const hasInitialCache = Boolean(initialSummaryCache && initialDailyOpsCache);
 
-  const [summary, setSummary] = useState<AdminDashboardSummaryDto | null>(() => {
-    if (initialSummaryCache) return initialSummaryCache.data;
-    return isPreviewAuth ? PREVIEW_DASHBOARD_SUMMARY : null;
-  });
-  const [dailyOps, setDailyOps] = useState<AdminDailyOperationsDto | null>(() => {
-    if (initialDailyOpsCache) return initialDailyOpsCache.data;
-    return isPreviewAuth ? createPreviewDailyOperations(selectedDate) : null;
-  });
-  const [hasLoaded, setHasLoaded] = useState<boolean>(
-    hasInitialCache || isPreviewAuth,
-  );
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(
-    !hasInitialCache && isPreviewAuth,
-  );
-  const [apiNotice, setApiNotice] = useState<string | null>(() =>
-    !hasInitialCache && isPreviewAuth
-      ? `Đang hiển thị dữ liệu khung vận hành (Preview) vì Store.Admin.Api ở trạng thái ${apiHealth}.`
-      : null,
-  );
+  const [summary, setSummary] = useState<AdminDashboardSummaryDto | null>(initialSummaryCache?.data ?? null);
+  const [dailyOps, setDailyOps] = useState<AdminDailyOperationsDto | null>(initialDailyOpsCache?.data ?? null);
+  const [hasLoaded, setHasLoaded] = useState(hasInitialCache);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
 
   const [handlingState, setHandlingState] = useState<{
     item: AdminStockAlertItemDto;
@@ -234,22 +75,6 @@ export function DashboardPage() {
       const force = options?.force ?? false;
       const targetDailyOpsKey = dailyOperationsQueryKey(dateStr);
 
-      if (!force && isPreviewAuth) {
-        setSummary(PREVIEW_DASHBOARD_SUMMARY);
-        setDailyOps((prev) =>
-          prev && prev.revenue.dateLabel === dateStr
-            ? prev
-            : createPreviewDailyOperations(dateStr),
-        );
-        setHasLoaded(true);
-        setIsRefreshing(false);
-        setIsUsingPreview(true);
-        setApiNotice(
-          'Đang hiển thị dữ liệu khung vận hành (Preview) vì chưa đăng nhập Store.Admin.Api.',
-        );
-        return;
-      }
-
       const cachedSummary = getCachedQuery<AdminDashboardSummaryDto>(summaryKey);
       const cachedDailyOps = getCachedQuery<AdminDailyOperationsDto>(targetDailyOpsKey);
 
@@ -258,7 +83,6 @@ export function DashboardPage() {
         setDailyOps(cachedDailyOps.data);
         setHasLoaded(true);
         setIsRefreshing(false);
-        setIsUsingPreview(false);
         setApiNotice(null);
         return;
       }
@@ -287,34 +111,23 @@ export function DashboardPage() {
         setSummary(summaryRes);
         setDailyOps(dailyOpsRes);
         setHasLoaded(true);
-        setIsUsingPreview(false);
         setApiNotice(null);
       } catch (error: unknown) {
         if (isAbortError(error) || controller.signal.aborted) {
           return;
         }
 
-        setSummary(PREVIEW_DASHBOARD_SUMMARY);
-        setDailyOps(createPreviewDailyOperations(dateStr));
+        setSummary(null);
+        setDailyOps(null);
         setHasLoaded(true);
-        setIsUsingPreview(true);
-
-        if (error instanceof ApiError) {
-          setApiNotice(
-            `Đang hiển thị dữ liệu khung vận hành (Preview) vì Store.Admin.Api phản hồi HTTP ${error.status || 'OFFLINE'} (${error.errorCode ?? 'UNAVAILABLE'}).`,
-          );
-        } else {
-          setApiNotice(
-            'Đang hiển thị dữ liệu khung vận hành (Preview) do chưa kết nối được API.',
-          );
-        }
+        setApiNotice(error instanceof ApiError ? error.message : 'Vui lòng thử làm mới số liệu.');
       } finally {
         if (abortRef.current === controller) {
           setIsRefreshing(false);
         }
       }
     },
-    [isPreviewAuth, summaryKey],
+    [summaryKey],
   );
 
   useEffect(() => {
@@ -342,10 +155,6 @@ export function DashboardPage() {
   const handleStockHandledLive = useCallback(() => {
     void loadDashboard(selectedDate, { force: true });
   }, [loadDashboard, selectedDate]);
-
-  const handleStockHandledPreview = useCallback((update: PreviewStockHandleUpdate) => {
-    setDailyOps((prev) => (prev ? applyPreviewStockUpdate(prev, update) : prev));
-  }, []);
 
   const pendingPriceAlertItem = useMemo(
     () =>
@@ -375,17 +184,7 @@ export function DashboardPage() {
       <PageHeader
         eyebrow="Trung tâm điều phối · Tâm An"
         title="Tổng quan vận hành"
-        badge={
-          isUsingPreview ? (
-            <Badge tone="warning" withDot>
-              Dữ liệu khung (Preview)
-            </Badge>
-          ) : (
-            <Badge tone="success" withDot>
-              Dữ liệu trực tiếp
-            </Badge>
-          )
-        }
+        badge={dailyOps ? <Badge tone="success" withDot>Dữ liệu trực tiếp</Badge> : undefined}
         subtitle="Theo dõi bảng doanh thu & đơn hôm nay, top món bán chạy và xử lý trực tiếp các mặt hàng đang tồn nhiều hoặc thiếu hàng."
         actions={
           <>
@@ -413,18 +212,7 @@ export function DashboardPage() {
       />
 
       {apiNotice && (
-        <Alert
-          tone="info"
-          title="Chế độ xem khung giao diện quản trị"
-          description={apiNotice}
-          action={
-            <Link to="/dang-nhap">
-              <Button variant="secondary" size="sm">
-                Đăng nhập API
-              </Button>
-            </Link>
-          }
-        />
+        <Alert tone="warning" title="Không thể tải số liệu vận hành" description={apiNotice} />
       )}
 
       {/* 6 KPI Stat Cards */}
@@ -505,7 +293,7 @@ export function DashboardPage() {
         orders={dailyOps?.todayOrders ?? []}
         isLoading={isInitialLoading}
         isRefreshing={isRefreshing}
-        canPrefetch={!isUsingPreview}
+        canPrefetch
       />
 
       {/* SECTION 2: Top Items Today + Operational Attention Queue */}
@@ -648,10 +436,8 @@ export function DashboardPage() {
           key={`${handlingState.item.productId}_${handlingState.mode ?? 'auto'}`}
           item={activeHandlingItem}
           initialMode={handlingState.mode}
-          isUsingPreview={isUsingPreview}
           onClose={handleCloseStockDrawer}
           onHandledLive={handleStockHandledLive}
-          onHandledPreview={handleStockHandledPreview}
         />
       )}
     </div>

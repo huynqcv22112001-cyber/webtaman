@@ -98,7 +98,7 @@ export function ImageFieldWithUpload({
           </Button>
           {isPreviewMode ? (
             <span style={{ fontSize: '0.75rem', color: 'var(--admin-ink-muted)' }}>
-              Đăng nhập API để tải tệp ảnh lên máy chủ.
+              Hãy tải lại dữ liệu từ máy chủ trước khi thêm ảnh.
             </span>
           ) : null}
         </div>

@@ -7,6 +7,7 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from 'react';
+import { Link } from 'react-router-dom';
 import {
   adminApi,
   adminQueryKeys,
@@ -29,6 +30,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from '@/shared/components';
+import { STOREFRONT_URL } from '@/shared/utils/storefront';
 import type {
   AdminProductDetailDto,
   AdminProductImageDto,
@@ -42,7 +44,6 @@ import type {
   UsageNeed,
 } from '@/shared/types';
 import { USAGE_NEED_META } from '@/shared/utils';
-import { PREVIEW_PRODUCTS } from '../data/previewProducts';
 import styles from '../pages/ProductsPage.module.css';
 
 const ALL_USAGE_NEEDS: UsageNeed[] = ['bedding', 'wardrobe', 'travel'];
@@ -65,10 +66,6 @@ const SUITABLE_ICON_OPTIONS: ReadonlyArray<{ id: string; label: string }> = [
   { id: 'king-duvet', label: 'Chăn bông khổ lớn' },
   { id: 'bedding-set', label: 'Bộ ga gối' },
 ];
-const STOREFRONT_URL = (import.meta.env.VITE_STOREFRONT_URL || 'http://localhost:5173').replace(
-  /\/+$/,
-  '',
-);
 
 interface ProductFormState {
   sku: string;
@@ -87,6 +84,7 @@ interface ProductFormState {
   displayOrder: string;
   stockQuantityInput: string;
   lowStockThresholdInput: string;
+  soldCountOffsetInput: string;
 }
 
 function slugifyVietnamese(input: string): string {
@@ -135,30 +133,31 @@ function createEmptyForm(): ProductFormState {
     displayOrder: '110',
     stockQuantityInput: '20',
     lowStockThresholdInput: '10',
+    soldCountOffsetInput: '0',
   };
 }
 
 function toFormState(product: AdminProductSummaryDto | AdminProductDetailDto): ProductFormState {
   const detail = 'description' in product ? product : undefined;
-  const previewMatch = detail ? undefined : PREVIEW_PRODUCTS.find((p) => p.sku === product.sku);
   return {
     sku: product.sku,
     slug: product.slug,
     name: product.name,
     type: product.type,
-    usageNeeds: detail?.usageNeeds ?? product.usageNeeds ?? previewMatch?.usageNeeds ?? ['wardrobe'],
+    usageNeeds: detail?.usageNeeds ?? product.usageNeeds ?? ['wardrobe'],
     dimensionsLabel: product.dimensionsLabel ?? '',
     shortDescription:
-      detail?.shortDescription ?? product.shortDescription ?? previewMatch?.shortDescription ?? '',
-    description: detail?.description ?? previewMatch?.description ?? '',
-    usageGuide: detail?.usageGuide ?? previewMatch?.usageGuide ?? '',
-    warrantyInfo: detail?.warrantyInfo ?? previewMatch?.warrantyInfo ?? '',
+      detail?.shortDescription ?? product.shortDescription ?? '',
+    description: detail?.description ?? '',
+    usageGuide: detail?.usageGuide ?? '',
+    warrantyInfo: detail?.warrantyInfo ?? '',
     priceInput: product.priceVnd !== null ? String(product.priceVnd) : '',
     isSamplePrice: product.isSamplePrice,
     saleStatus: product.saleStatus,
     displayOrder: String(product.displayOrder),
     stockQuantityInput: String(product.stockQuantity ?? 0),
     lowStockThresholdInput: String(product.lowStockThreshold ?? 10),
+    soldCountOffsetInput: String(product.soldCountOffset ?? 0),
   };
 }
 
@@ -172,7 +171,6 @@ export interface ProductEditorDrawerProps {
   /** null = create new SKU; AdminProductSummaryDto = edit existing SKU */
   editingProduct: AdminProductSummaryDto | null;
   allProducts: AdminProductSummaryDto[];
-  isUsingPreview: boolean;
   onClose: () => void;
   onSaved: (saved: AdminProductSummaryDto, isEdit: boolean) => void;
   onImagesChanged: (productId: string, primaryImageUrl: string | null) => void;
@@ -182,7 +180,6 @@ export interface ProductEditorDrawerProps {
 export const ProductEditorDrawer = memo(function ProductEditorDrawer({
   editingProduct,
   allProducts,
-  isUsingPreview,
   onClose,
   onSaved,
   onImagesChanged,
@@ -264,13 +261,23 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
   } | null>(null);
 
   const [isLoadingDetail, setIsLoadingDetail] = useState<boolean>(() => {
-    if (!editingProduct || isUsingPreview) return false;
+    if (!editingProduct) return false;
     const cachedDetail = getCachedQuery<AdminProductDetailDto>(
       adminQueryKeys.productDetail(editingProduct.id),
       60_000,
     );
     return !cachedDetail?.isFresh;
   });
+
+  const [socialMeta, setSocialMeta] = useState<{
+    soldCountReal: number;
+    ratingAverage: number;
+    reviewCount: number;
+  }>(() => ({
+    soldCountReal: editingProduct?.soldCountReal ?? 0,
+    ratingAverage: editingProduct?.ratingAverage ?? 0,
+    reviewCount: editingProduct?.reviewCount ?? 0,
+  }));
 
   const [isSaving, setIsSaving] = useState(false);
   const [drawerFeedback, setDrawerFeedback] = useState<{
@@ -309,7 +316,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
   }, [isMediaBusy, isSaving, onClose]);
 
   useEffect(() => {
-    if (!editingProduct || isUsingPreview) {
+    if (!editingProduct) {
       setIsLoadingDetail(false);
       return;
     }
@@ -318,6 +325,11 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
     const cached = getCachedQuery<AdminProductDetailDto>(detailKey, 60_000);
     if (cached?.isFresh) {
       setFormState(toFormState(cached.data));
+      setSocialMeta({
+        soldCountReal: cached.data.soldCountReal ?? 0,
+        ratingAverage: cached.data.ratingAverage ?? 0,
+        reviewCount: cached.data.reviewCount ?? 0,
+      });
       setImages(cached.data.images ?? []);
       setSuitableItems(cached.data.suitableItems ?? []);
       setDetailTabs(cached.data.detailTabs ?? []);
@@ -342,6 +354,11 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
       .then((detail) => {
         if (!controller.signal.aborted) {
           setFormState(toFormState(detail));
+          setSocialMeta({
+            soldCountReal: detail.soldCountReal ?? 0,
+            ratingAverage: detail.ratingAverage ?? 0,
+            reviewCount: detail.reviewCount ?? 0,
+          });
           setImages(detail.images ?? []);
           setSuitableItems(detail.suitableItems ?? []);
           setDetailTabs(detail.detailTabs ?? []);
@@ -365,7 +382,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
       });
 
     return () => controller.abort();
-  }, [editingProduct, isUsingPreview]);
+  }, [editingProduct]);
 
   const componentCandidates = useMemo(
     () =>
@@ -594,7 +611,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
   }
 
   async function handleDeleteProduct() {
-    if (!activeProductId || isUsingPreview) return;
+    if (!activeProductId) return;
     const confirmed = window.confirm(
       `Xác nhận xóa vĩnh viễn sản phẩm "${formState.name}" (${formState.sku})?\n(Chỉ xóa được nếu sản phẩm chưa phát sinh đơn hàng hoặc nằm trong Combo.)`,
     );
@@ -681,6 +698,19 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
     const isComboType = formState.type === 'Combo';
     const parsedStock = isComboType ? 0 : Number.parseInt(formState.stockQuantityInput, 10);
     const parsedThreshold = Number.parseInt(formState.lowStockThresholdInput, 10);
+    const parsedSoldOffset =
+      formState.soldCountOffsetInput.trim() === ''
+        ? 0
+        : Number.parseInt(formState.soldCountOffsetInput, 10);
+
+    if (Number.isNaN(parsedSoldOffset) || parsedSoldOffset < 0 || parsedSoldOffset > 10_000_000) {
+      setDrawerFeedback({
+        tone: 'danger',
+        title: 'Số lượng đã bán nền không hợp lệ',
+        detail: 'Số lượng đã bán nền phải là số nguyên từ 0 đến 10.000.000.',
+      });
+      return;
+    }
 
     if (!isComboType && (Number.isNaN(parsedStock) || parsedStock < 0)) {
       setDrawerFeedback({
@@ -718,6 +748,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
       comboComponents: formState.type === 'Combo' ? comboComponents : undefined,
       stockQuantity: isComboType ? undefined : parsedStock,
       lowStockThreshold: parsedThreshold,
+      soldCountOffset: parsedSoldOffset,
       suitableItems: suitableItems.filter((item) => item.label.trim().length > 0),
       detailTabs: detailTabs
         .filter((tab) => tab.title.trim().length > 0)
@@ -729,39 +760,6 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
     };
 
     const isEdit = Boolean(activeProductId);
-
-    if (isUsingPreview) {
-      const localSaved: AdminProductSummaryDto = {
-        id: activeProductId ?? `preview-${Date.now()}`,
-        sku: payload.sku,
-        slug: payload.slug,
-        name: payload.name,
-        type: payload.type,
-        dimensionsLabel: payload.dimensionsLabel,
-        priceVnd: payload.priceVnd,
-        isSamplePrice: payload.isSamplePrice,
-        saleStatus: payload.saleStatus,
-        isPurchasable:
-          payload.saleStatus === 'Available' &&
-          (payload.priceVnd ?? 0) > 0 &&
-          (payload.stockQuantity ?? 1) > 0,
-        displayOrder: payload.displayOrder,
-        stockQuantity: isComboType ? 0 : parsedStock,
-        lowStockThreshold: parsedThreshold,
-        shortDescription: payload.shortDescription,
-        usageNeeds: payload.usageNeeds,
-        primaryImageUrl: resolvePrimaryImageUrl(images) ?? editingProduct?.primaryImageUrl ?? null,
-        updatedAtUtc: new Date().toISOString(),
-      };
-      if (!isEdit) setActiveProductId(localSaved.id);
-      onSaved(localSaved, isEdit);
-      setDrawerFeedback({
-        tone: 'warning',
-        title: isEdit ? 'Đã cập nhật trên khung xem trước' : 'Đã tạo thử trên khung xem trước',
-        detail: 'Bạn đang ở chế độ Preview nên dữ liệu chưa lưu xuống máy chủ.',
-      });
-      return;
-    }
 
     setIsSaving(true);
     try {
@@ -1136,6 +1134,61 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                     />
                   </FormField>
                 </div>
+
+                <div className={styles.fieldRow}>
+                  <FormField
+                    id="prod-sold-offset"
+                    label="Số đã bán nền (Shopee / bán cũ)"
+                    hint={`Từ đơn web: ${socialMeta.soldCountReal} · Tổng hiển thị: ${
+                      (Number.parseInt(formState.soldCountOffsetInput, 10) || 0) +
+                      socialMeta.soldCountReal
+                    } đã bán`}
+                  >
+                    <input
+                      id="prod-sold-offset"
+                      type="number"
+                      min="0"
+                      max="10000000"
+                      className="admin-input mono"
+                      value={formState.soldCountOffsetInput}
+                      onChange={(e) =>
+                        setFormState((prev) => ({
+                          ...prev,
+                          soldCountOffsetInput: e.target.value,
+                        }))
+                      }
+                      disabled={isSaving}
+                    />
+                  </FormField>
+
+                  {activeProductId ? (
+                    <FormField
+                      id="prod-reviews-shortcut"
+                      label="Đánh giá khách hàng"
+                      hint={
+                        socialMeta.reviewCount > 0
+                          ? `Trung bình ${socialMeta.ratingAverage.toFixed(1)}★ (${socialMeta.reviewCount} đánh giá hiển thị)`
+                          : 'Chưa có đánh giá hiển thị'
+                      }
+                    >
+                      <Link
+                        to={`/danh-gia?productId=${encodeURIComponent(activeProductId)}`}
+                        className="admin-input"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          textDecoration: 'none',
+                          color: 'var(--color-brand, #174E3B)',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <span>Quản lý đánh giá sản phẩm</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </FormField>
+                  ) : null}
+                </div>
               </section>
 
               {/* Section 3: Usage Needs & Suitable Items */}
@@ -1377,13 +1430,13 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                               onChange={(e) =>
                                 setAltDrafts((prev) => ({ ...prev, [img.id]: e.target.value }))
                               }
-                              disabled={isMediaBusy || isUsingPreview}
+                              disabled={isMediaBusy}
                             />
                             <Button
                               type="button"
                               variant="ghost"
                               size="sm"
-                              disabled={isMediaBusy || isUsingPreview}
+                              disabled={isMediaBusy}
                               onClick={() => void handleSaveImageMeta(img.id)}
                             >
                               Lưu
@@ -1397,7 +1450,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                                 type="button"
                                 variant="secondary"
                                 size="sm"
-                                disabled={isMediaBusy || isUsingPreview}
+                                disabled={isMediaBusy}
                                 onClick={() => void handleSetPrimaryImage(img.id)}
                               >
                                 Đặt ảnh chính
@@ -1409,7 +1462,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                                 variant="ghost"
                                 size="sm"
                                 aria-label="Giảm thứ tự ảnh"
-                                disabled={isMediaBusy || isUsingPreview || img.sortOrder <= 1}
+                                disabled={isMediaBusy || img.sortOrder <= 1}
                                 onClick={() =>
                                   void handleSaveImageMeta(img.id, Math.max(1, img.sortOrder - 1))
                                 }
@@ -1421,7 +1474,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                                 variant="ghost"
                                 size="sm"
                                 aria-label="Tăng thứ tự ảnh"
-                                disabled={isMediaBusy || isUsingPreview}
+                                disabled={isMediaBusy}
                                 onClick={() => void handleSaveImageMeta(img.id, img.sortOrder + 1)}
                               >
                                 <ArrowDownIcon size={13} />
@@ -1430,7 +1483,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                                 type="button"
                                 variant="ghost"
                                 size="sm"
-                                disabled={isMediaBusy || isUsingPreview}
+                                disabled={isMediaBusy}
                                 onClick={() => void handleDeleteImage(img.id)}
                               >
                                 Xóa
@@ -1450,7 +1503,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                     accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                     className={styles.uploadFileInput}
                     onChange={handleFileChange}
-                    disabled={isSaving || isMediaBusy || isUsingPreview}
+                    disabled={isSaving || isMediaBusy}
                   />
 
                   {pendingPreviewUrl && (
@@ -1476,7 +1529,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                     placeholder="Mô tả ảnh (tùy chọn)"
                     value={uploadAltText}
                     onChange={(e) => setUploadAltText(e.target.value)}
-                    disabled={isSaving || isMediaBusy || isUsingPreview}
+                    disabled={isSaving || isMediaBusy}
                   />
 
                   <div className={styles.uploadControls}>
@@ -1485,7 +1538,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                         type="checkbox"
                         checked={activeProductId ? uploadAsPrimary : true}
                         onChange={(e) => setUploadAsPrimary(e.target.checked)}
-                        disabled={!activeProductId || isSaving || isMediaBusy || isUsingPreview}
+                        disabled={!activeProductId || isSaving || isMediaBusy}
                       />
                       <span>Đặt làm ảnh đại diện chính</span>
                     </label>
@@ -1495,7 +1548,7 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                         type="button"
                         variant="secondary"
                         size="sm"
-                        disabled={!pendingFile || isMediaBusy || isUsingPreview}
+                        disabled={!pendingFile || isMediaBusy}
                         isLoading={isMediaBusy}
                         onClick={() => void handleUploadImageForExisting()}
                       >
@@ -1515,14 +1568,14 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                       placeholder="Hoặc dán đường dẫn ảnh (/images/products/..., https://...)"
                       value={externalImageUrl}
                       onChange={(e) => setExternalImageUrl(e.target.value)}
-                      disabled={isSaving || isMediaBusy || isUsingPreview}
+                      disabled={isSaving || isMediaBusy}
                     />
                     {activeProductId ? (
                       <Button
                         type="button"
                         variant="secondary"
                         size="sm"
-                        disabled={!externalImageUrl.trim() || isMediaBusy || isUsingPreview}
+                        disabled={!externalImageUrl.trim() || isMediaBusy}
                         onClick={() => void handleAddImageByUrl()}
                       >
                         Gắn URL
@@ -1683,19 +1736,17 @@ export const ProductEditorDrawer = memo(function ProductEditorDrawer({
                 <span>Xem trên cửa hàng</span>
                 <ExternalLinkIcon size={13} />
               </a>
-              {!isUsingPreview && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  leftIcon={<TrashIcon size={13} />}
-                  isLoading={isDeletingProduct}
-                  disabled={isSaving || isMediaBusy}
-                  onClick={() => void handleDeleteProduct()}
-                >
-                  Xóa sản phẩm
-                </Button>
-              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                leftIcon={<TrashIcon size={13} />}
+                isLoading={isDeletingProduct}
+                disabled={isSaving || isMediaBusy}
+                onClick={() => void handleDeleteProduct()}
+              >
+                Xóa sản phẩm
+              </Button>
             </div>
           ) : (
             <span style={{ fontSize: '0.78rem', color: 'var(--admin-ink-subtle)' }}>

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/shared/api';
 import {
   Alert,
@@ -52,6 +52,7 @@ const PAYMENT_STATUS_LABELS: Record<
 };
 
 const DELIVERY_STATUS_LABELS: Record<ShipmentDeliveryStatus, string> = {
+  WaybillPending: 'Đang tạo vận đơn',
   WaybillCreated: 'Đã tạo vận đơn',
   PickedUp: 'Hãng đã lấy hàng',
   InTransit: 'Đang trung chuyển',
@@ -301,6 +302,25 @@ export function OrderTrackingPage() {
                     <span>
                       {item.productName} × {item.quantity}{' '}
                       {item.lineType === 'Gift' ? '(Quà tặng)' : ''}
+                      {result.operationalStatus === 'Completed' &&
+                      item.lineType === 'Purchase' &&
+                      item.productSlug ? (
+                        <>
+                          {' '}
+                          <Link
+                            to={`/san-pham/${item.productSlug}?writeReview=1&orderCode=${encodeURIComponent(result.publicOrderCode)}&phone=${encodeURIComponent(normalizeVietnamesePhone(phone))}`}
+                            style={{
+                              fontSize: '0.8125rem',
+                              fontWeight: 700,
+                              color: '#174E3B',
+                              textDecoration: 'underline',
+                              marginLeft: 6,
+                            }}
+                          >
+                            ★ Đánh giá ngay
+                          </Link>
+                        </>
+                      ) : null}
                     </span>
                     <strong>{formatVnd(item.lineTotalVnd)}</strong>
                   </div>

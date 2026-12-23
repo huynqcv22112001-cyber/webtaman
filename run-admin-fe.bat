@@ -35,7 +35,7 @@ if not exist "node_modules" (
 echo ============================================================
 echo  Tam An Console - Admin Frontend (Vite Dev Server)
 echo  Admin URL  : http://localhost:5174
-echo  API Proxy  : /api -^> http://localhost:5001
+echo  API Proxy  : /api -^> http://localhost:8788 (Admin Worker)
 echo  Storefront : http://localhost:5173
 echo ============================================================
 echo.

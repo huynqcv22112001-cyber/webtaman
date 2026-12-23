@@ -18,7 +18,8 @@
     /* Path aliases */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@taman/core/contracts": ["../packages/core/src/contracts/index.ts"]
     },
 
     /* Linting & strictness */

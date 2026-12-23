@@ -35,7 +35,7 @@ if not exist "node_modules" (
 echo ============================================================
 echo  Tam An StoreWeb - Storefront Frontend (Vite Dev Server)
 echo  URL       : http://localhost:5173
-echo  API Proxy : /api -^> http://localhost:5000
+echo  API Proxy : /api -^> http://localhost:8787 (Storefront Worker)
 echo ============================================================
 echo.
 

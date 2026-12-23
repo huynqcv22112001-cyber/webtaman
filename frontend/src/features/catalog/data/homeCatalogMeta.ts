@@ -237,10 +237,15 @@ export function resolveStorefrontImage(
 }
 
 /**
- * Graceful fallback catalog used ONLY when the backend API (:5000) is offline
+ * Graceful fallback catalog used ONLY when the Storefront API (:8787) is offline
  * so the redesigned storefront stays visually complete in static/dev preview.
  */
-export const FALLBACK_CATALOG_PRODUCTS: readonly ProductSummaryDto[] = [
+type FallbackCatalogSeedItem = Omit<
+  ProductSummaryDto,
+  'soldCount' | 'ratingAverage' | 'reviewCount'
+>;
+
+const RAW_FALLBACK_CATALOG_PRODUCTS: readonly FallbackCatalogSeedItem[] = [
   {
     id: '30000000-0000-0000-0000-000000000003',
     sku: 'COMBO-CHAN-GA',
@@ -758,3 +763,11 @@ export const FALLBACK_CATALOG_PRODUCTS: readonly ProductSummaryDto[] = [
     },
   },
 ];
+
+export const FALLBACK_CATALOG_PRODUCTS: readonly ProductSummaryDto[] =
+  RAW_FALLBACK_CATALOG_PRODUCTS.map((item) => ({
+    ...item,
+    soldCount: 0,
+    ratingAverage: 0,
+    reviewCount: 0,
+  }));

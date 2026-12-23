@@ -1,0 +1,47 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.starSvg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.pickerRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pickerBtn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: transform 120ms ease;
+}
+
+.pickerBtn:hover {
+  transform: scale(1.12);
+}
+
+.pickerBtn:focus-visible {
+  outline: 2px solid var(--color-brand, #174e3b);
+  outline-offset: 2px;
+}
+
+.pickerLabel {
+  margin-left: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b45309;
+}

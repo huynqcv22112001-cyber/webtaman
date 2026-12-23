@@ -1,18 +1,7 @@
 import type {
-  AdminDashboardSummaryDto,
   AdminOrderDetailDto,
   AdminOrderSummaryDto,
 } from '@/shared/types';
-
-export const PREVIEW_DASHBOARD_SUMMARY: AdminDashboardSummaryDto = {
-  newOrdersCount: 4,
-  pendingTransferCount: 2,
-  packingOrdersCount: 3,
-  outOfStockProductsCount: 0,
-  pendingPriceProductsCount: 1,
-  todayRevenueVnd: 1_194_400,
-  monthRevenueVnd: 18_640_000,
-};
 
 export const PREVIEW_ORDER_DETAILS: Record<string, AdminOrderDetailDto> = {
   'demo-order': {

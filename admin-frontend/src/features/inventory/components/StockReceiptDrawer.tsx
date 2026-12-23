@@ -234,7 +234,7 @@ export const StockReceiptDrawer = memo(function StockReceiptDrawer({
       setFeedback({
         tone: 'warning',
         title: `Đã nhập thử +${formatNumberVi(totalImported)} món trên khung xem trước`,
-        detail: 'Đăng nhập quản trị để lưu phiếu nhập kho chính thức.',
+        detail: 'Hãy tải lại dữ liệu kho trước khi lập phiếu nhập chính thức.',
       });
       return;
     }

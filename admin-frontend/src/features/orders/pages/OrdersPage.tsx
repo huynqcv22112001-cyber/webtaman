@@ -20,7 +20,6 @@ import {
   RefreshIcon,
   SearchIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type {
   AdminOrderListResponse,
   AdminOrdersQuery,
@@ -148,8 +147,6 @@ const OrderTableRow = memo(function OrderTableRow({ order, canPrefetch }: OrderT
 });
 
 export function OrdersPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialStatus = (searchParams.get('status') ?? '') as OrderOperationalStatus | '';
@@ -183,41 +180,12 @@ export function OrdersPage() {
   const queryKey = useMemo(() => adminQueryKeys.ordersList(queryObject), [queryObject]);
 
   const initialCache = getCachedQuery<AdminOrderListResponse>(queryKey);
-  const initialPreviewRows = useMemo(
-    () =>
-      !initialCache && isPreviewAuth
-        ? filterPreviewOrders({
-            status: initialStatus,
-            paymentStatus: initialPaymentStatus,
-            paymentMethod: initialPaymentMethod,
-            search: initialSearch,
-          })
-        : [],
-    // Only evaluated for first mount initialization
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
-
-  const [orders, setOrders] = useState<AdminOrderSummaryDto[]>(() => {
-    if (initialCache) return initialCache.data.items;
-    return initialPreviewRows;
-  });
-  const [totalCount, setTotalCount] = useState<number>(() => {
-    if (initialCache) return initialCache.data.totalCount;
-    return initialPreviewRows.length;
-  });
-  const [hasLoaded, setHasLoaded] = useState<boolean>(
-    Boolean(initialCache) || isPreviewAuth,
-  );
+  const [orders, setOrders] = useState<AdminOrderSummaryDto[]>(initialCache?.data.items ?? []);
+  const [totalCount, setTotalCount] = useState(initialCache?.data.totalCount ?? 0);
+  const [hasLoaded, setHasLoaded] = useState<boolean>(Boolean(initialCache));
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(
-    !initialCache && isPreviewAuth,
-  );
-  const [apiNotice, setApiNotice] = useState<string | null>(() =>
-    !initialCache && isPreviewAuth
-      ? 'Đang hiển thị danh sách khung mẫu (có thể lọc trực tiếp).'
-      : null,
-  );
+  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(false);
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -261,22 +229,6 @@ export function OrdersPage() {
   const loadOrders = useCallback(
     async (options?: { force?: boolean }) => {
       const force = options?.force ?? false;
-
-      if (!force && isPreviewAuth) {
-        const filtered = filterPreviewOrders({
-          status: statusFilter,
-          paymentStatus: paymentStatusFilter,
-          paymentMethod: paymentMethodFilter,
-          search: debouncedSearch,
-        });
-        setOrders(filtered);
-        setTotalCount(filtered.length);
-        setHasLoaded(true);
-        setIsRefreshing(false);
-        setIsUsingPreview(true);
-        setApiNotice('Đang hiển thị danh sách khung mẫu (có thể lọc trực tiếp).');
-        return;
-      }
 
       const cached = getCachedQuery<AdminOrderListResponse>(queryKey);
       if (!force && cached?.isFresh) {
@@ -339,7 +291,6 @@ export function OrdersPage() {
       }
     },
     [
-      isPreviewAuth,
       debouncedSearch,
       paymentMethodFilter,
       paymentStatusFilter,

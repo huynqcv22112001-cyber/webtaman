@@ -7,13 +7,16 @@ export default defineConfig(({ mode }) => {
   const adminApiProxyTarget =
     process.env.VITE_ADMIN_API_PROXY_TARGET ||
     env.VITE_ADMIN_API_PROXY_TARGET ||
-    'http://localhost:5001';
+    'http://localhost:8788';
 
   return {
     plugins: [react()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@taman/core/contracts': fileURLToPath(
+          new URL('../packages/core/src/contracts/index.ts', import.meta.url),
+        ),
       },
     },
     build: {

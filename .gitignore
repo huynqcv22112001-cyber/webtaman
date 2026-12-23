@@ -2,7 +2,6 @@
 .env
 .env.local
 .env.*.local
-infra/.env
 
 # OS & Editors
 .DS_Store
@@ -13,13 +12,6 @@ Thumbs.db
 !.vscode/settings.json
 *.user
 *.suo
-
-# .NET / C#
-backend/**/bin/
-backend/**/obj/
-backend/**/TestResults/
-*.trx
-*.coverage
 
 # Node / Frontend
 frontend/node_modules/
@@ -40,8 +32,15 @@ pnpm-debug.log*
 logs/
 *.log
 
-# Local uploaded media files
-storage/uploads/*
-!storage/uploads/products/
-storage/uploads/products/*
-!storage/uploads/products/.gitkeep
+# Cloudflare Workers / Monorepo
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+workers/**/.wrangler/
+workers/**/.dev.vars
+workers/**/.dev.vars.*
+!workers/**/.dev.vars.example
+packages/**/dist/
+workers/**/dist/

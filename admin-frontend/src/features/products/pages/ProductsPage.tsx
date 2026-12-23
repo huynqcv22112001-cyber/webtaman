@@ -39,7 +39,6 @@ import {
   StatCard,
   WarehouseIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type {
   AdminProductDetailDto,
   AdminProductListResponse,
@@ -52,8 +51,8 @@ import {
   PRODUCT_TYPE_META,
   type BadgeTone,
 } from '@/shared/utils';
+import { ProductQrButton } from '../components/ProductQrButton';
 import { ProductEditorDrawer } from '../components/ProductEditorDrawer';
-import { PREVIEW_PRODUCTS } from '../data/previewProducts';
 import styles from './ProductsPage.module.css';
 
 type TypeFilterKey = 'All' | 'SingleBag' | 'Pump' | 'Accessory';
@@ -153,7 +152,6 @@ function resolveInitialFilters(param: string | null): {
 
 interface ProductTableRowProps {
   product: AdminProductSummaryDto;
-  canPrefetch: boolean;
   isInlineEditing: boolean;
   inlinePriceValue: string;
   isBusyRow: boolean;
@@ -167,7 +165,6 @@ interface ProductTableRowProps {
 
 const ProductTableRow = memo(function ProductTableRow({
   product,
-  canPrefetch,
   isInlineEditing,
   inlinePriceValue,
   isBusyRow,
@@ -188,10 +185,8 @@ const ProductTableRow = memo(function ProductTableRow({
   }, [product.primaryImageUrl]);
 
   const handlePrefetch = useCallback(() => {
-    if (canPrefetch) {
-      prefetchProductDetail(product.id);
-    }
-  }, [canPrefetch, product.id]);
+    prefetchProductDetail(product.id);
+  }, [product.id]);
 
   const showThumb = Boolean(product.primaryImageUrl) && !thumbFailed;
   const qty = product.stockQuantity ?? 0;
@@ -378,6 +373,7 @@ const ProductTableRow = memo(function ProductTableRow({
       {/* Col 5: Actions */}
       <td>
         <div className={styles.rowActions}>
+          <ProductQrButton product={product} />
           {product.type !== 'Combo' && stockLevel !== 'InStock' ? (
             <Link
               to={`/kho-hang?filter=${stockLevel === 'OutOfStock' ? 'OutOfStock' : 'LowStock'}`}
@@ -411,8 +407,6 @@ const ProductTableRow = memo(function ProductTableRow({
 });
 
 export function ProductsPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
   const [searchParams, setSearchParams] = useSearchParams();
   const initialParsed = useMemo(
     () => resolveInitialFilters(searchParams.get('filter')),
@@ -431,16 +425,11 @@ export function ProductsPage() {
 
   const [products, setProducts] = useState<AdminProductSummaryDto[]>(() => {
     if (initialCache) return initialCache.data.items;
-    return isPreviewAuth ? PREVIEW_PRODUCTS : [];
+    return [];
   });
-  const [hasLoaded, setHasLoaded] = useState<boolean>(Boolean(initialCache) || isPreviewAuth);
+  const [hasLoaded, setHasLoaded] = useState<boolean>(Boolean(initialCache));
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(!initialCache && isPreviewAuth);
-  const [apiNotice, setApiNotice] = useState<string | null>(() =>
-    !initialCache && isPreviewAuth
-      ? 'Đang hiển thị dữ liệu mẫu để xem trước giao diện. Hãy đăng nhập quản trị để lưu thay đổi thật.'
-      : null,
-  );
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
   const [actionFeedback, setActionFeedback] = useState<{
     tone: 'success' | 'warning' | 'danger';
     title: string;
@@ -465,23 +454,11 @@ export function ProductsPage() {
     async (options?: { force?: boolean }) => {
       const force = options?.force ?? false;
 
-      if (!force && isPreviewAuth) {
-        setProducts(PREVIEW_PRODUCTS);
-        setHasLoaded(true);
-        setIsRefreshing(false);
-        setIsUsingPreview(true);
-        setApiNotice(
-          'Đang hiển thị dữ liệu mẫu để xem trước giao diện. Hãy đăng nhập quản trị để lưu thay đổi thật.',
-        );
-        return;
-      }
-
       const cached = getCachedQuery<AdminProductListResponse>(productsKey);
       if (!force && cached?.isFresh) {
         setProducts(cached.data.items);
         setHasLoaded(true);
         setIsRefreshing(false);
-        setIsUsingPreview(false);
         setApiNotice(null);
         return;
       }
@@ -502,30 +479,21 @@ export function ProductsPage() {
 
         setProducts(response.items);
         setHasLoaded(true);
-        setIsUsingPreview(false);
         setApiNotice(null);
       } catch (error: unknown) {
         if (isAbortError(error) || controller.signal.aborted) {
           return;
         }
 
-        setProducts(PREVIEW_PRODUCTS);
         setHasLoaded(true);
-        setIsUsingPreview(true);
-        if (error instanceof ApiError) {
-          setApiNotice(
-            `Chưa kết nối được hệ thống quản trị (HTTP ${error.status || 'OFFLINE'}). Đang hiển thị danh mục mẫu để xem trước.`,
-          );
-        } else {
-          setApiNotice('Đang hiển thị dữ liệu mẫu do chưa kết nối được hệ thống.');
-        }
+        setApiNotice(error instanceof ApiError ? error.message : 'Vui lòng thử tải lại danh mục.');
       } finally {
         if (abortRef.current === controller) {
           setIsRefreshing(false);
         }
       }
     },
-    [isPreviewAuth, productsKey],
+    [productsKey],
   );
 
   useEffect(() => {
@@ -671,17 +639,6 @@ export function ProductsPage() {
           ? 'Available'
           : product.saleStatus;
 
-      if (isUsingPreview) {
-        return {
-          ...product,
-          priceVnd: patch.priceVnd,
-          isSamplePrice: patch.isSamplePrice,
-          saleStatus: nextStatus,
-          isPurchasable: nextStatus === 'Available' && (product.stockQuantity ?? 0) > 0,
-          updatedAtUtc: new Date().toISOString(),
-        };
-      }
-
       const detailKey = adminQueryKeys.productDetail(product.id);
       const detail: AdminProductDetailDto = await fetchCachedQuery(
         detailKey,
@@ -723,7 +680,7 @@ export function ProductsPage() {
       invalidateQueryPrefix('dashboard:');
       return saved;
     },
-    [isUsingPreview],
+    [],
   );
 
   const applySavedToState = useCallback(
@@ -927,8 +884,8 @@ export function ProductsPage() {
         eyebrow="Hàng hóa & Kho · Tâm An"
         title="Sản phẩm lẻ & Giá"
         badge={
-          <Badge tone={isUsingPreview ? 'warning' : 'success'} withDot>
-            {isUsingPreview ? 'Dữ liệu xem trước' : `${retailProducts.length} sản phẩm lẻ`}
+          <Badge tone="success" withDot>
+            {`${retailProducts.length} sản phẩm lẻ`}
           </Badge>
         }
         subtitle="Quản lý túi lẻ, bơm hút, phụ kiện và chốt giá bán trực tiếp ngay trên bảng. Gói Combo được quản lý riêng cho gọn."
@@ -966,18 +923,7 @@ export function ProductsPage() {
       />
 
       {apiNotice && (
-        <Alert
-          tone="info"
-          title="Đang ở chế độ xem trước"
-          description={apiNotice}
-          action={
-            <Link to="/dang-nhap">
-              <Button variant="secondary" size="sm">
-                Đăng nhập quản trị
-              </Button>
-            </Link>
-          }
-        />
+        <Alert tone="warning" title="Không thể cập nhật danh mục sản phẩm" description={apiNotice} />
       )}
 
       {actionFeedback && (
@@ -1174,7 +1120,6 @@ export function ProductsPage() {
           <ProductTableRow
             key={product.id}
             product={product}
-            canPrefetch={!isUsingPreview}
             isInlineEditing={inlinePriceId === product.id}
             inlinePriceValue={inlinePriceValue}
             isBusyRow={busyProductId === product.id}
@@ -1194,7 +1139,6 @@ export function ProductsPage() {
           key={drawerState.editingProduct?.id ?? '__create__'}
           editingProduct={drawerState.editingProduct}
           allProducts={products}
-          isUsingPreview={isUsingPreview}
           onClose={closeDrawer}
           onSaved={applySavedToState}
           onImagesChanged={handleProductImagesChanged}

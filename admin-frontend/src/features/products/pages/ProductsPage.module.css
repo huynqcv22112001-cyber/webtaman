@@ -373,6 +373,8 @@
 
 .rowActions {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 162px;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import {
   adminApi,
   adminQueryKeys,
@@ -36,7 +36,6 @@ import {
   StatCard,
   WarehouseIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type {
   AdminComboComponentStockDto,
   AdminComboInventoryItemDto,
@@ -446,8 +445,6 @@ function resolveInitialFilters(param: string | null): {
 }
 
 export function InventoryPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
   const [searchParams, setSearchParams] = useSearchParams();
 
   const inventoryKey = adminQueryKeys.inventoryList();
@@ -479,33 +476,27 @@ export function InventoryPage() {
 
   const [inventoryData, setInventoryData] = useState<AdminInventoryListResponse>(() => {
     if (initialCache) return initialCache.data;
-    return isPreviewAuth
-      ? buildPreviewInventoryResponse()
-      : {
-          summary: {
-            totalSkus: 0,
-            totalUnitsInStock: 0,
-            inStockSkusCount: 0,
-            lowStockSkusCount: 0,
-            outOfStockSkusCount: 0,
-            estimatedStockValueVnd: 0,
-            totalCombosCount: 0,
-            availableCombosCount: 0,
-            outOfStockCombosCount: 0,
-          },
-          items: [],
-          totalCount: 0,
-          combos: [],
-        };
+    return {
+      summary: {
+        totalSkus: 0,
+        totalUnitsInStock: 0,
+        inStockSkusCount: 0,
+        lowStockSkusCount: 0,
+        outOfStockSkusCount: 0,
+        estimatedStockValueVnd: 0,
+        totalCombosCount: 0,
+        availableCombosCount: 0,
+        outOfStockCombosCount: 0,
+      },
+      items: [],
+      totalCount: 0,
+      combos: [],
+    };
   });
-  const [hasLoaded, setHasLoaded] = useState<boolean>(Boolean(initialCache) || isPreviewAuth);
+  const [hasLoaded, setHasLoaded] = useState<boolean>(Boolean(initialCache));
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(!initialCache && isPreviewAuth);
-  const [apiNotice, setApiNotice] = useState<string | null>(() =>
-    !initialCache && isPreviewAuth
-      ? 'Đang hiển thị dữ liệu kho mẫu để xem trước giao diện.'
-      : null,
-  );
+  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(false);
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
 
   // Movements ledger state
   const [movementFilter, setMovementFilter] = useState<MovementFilterKey>('All');
@@ -536,15 +527,6 @@ export function InventoryPage() {
   const loadInventory = useCallback(
     async (options?: { force?: boolean }) => {
       const force = options?.force ?? false;
-
-      if (!force && isPreviewAuth) {
-        setInventoryData(buildPreviewInventoryResponse());
-        setHasLoaded(true);
-        setIsRefreshing(false);
-        setIsUsingPreview(true);
-        setApiNotice('Đang hiển thị dữ liệu kho mẫu để xem trước giao diện.');
-        return;
-      }
 
       const cached = getCachedQuery<AdminInventoryListResponse>(inventoryKey);
       if (!force && cached?.isFresh) {
@@ -593,12 +575,12 @@ export function InventoryPage() {
         }
       }
     },
-    [inventoryKey, isPreviewAuth],
+    [inventoryKey],
   );
 
   const loadMovements = useCallback(
     async (options?: { force?: boolean }) => {
-      if (isPreviewAuth || isUsingPreview) {
+      if (isUsingPreview) {
         setMovementsData({ items: [], totalCount: 0, page: 1, pageSize: 25 });
         setIsLoadingMovements(false);
         return;
@@ -634,7 +616,7 @@ export function InventoryPage() {
         }
       }
     },
-    [deferredMovementSearch, isPreviewAuth, isUsingPreview, movementFilter, movementPage],
+    [deferredMovementSearch, isUsingPreview, movementFilter, movementPage],
   );
 
   useEffect(() => {
@@ -916,11 +898,9 @@ export function InventoryPage() {
           title="Đang ở chế độ xem trước"
           description={apiNotice}
           action={
-            <Link to="/dang-nhap">
-              <Button variant="secondary" size="sm">
-                Đăng nhập quản trị
-              </Button>
-            </Link>
+            <Button variant="secondary" size="sm" onClick={() => void loadInventory({ force: true })}>
+              Thử tải lại
+            </Button>
           }
         />
       )}

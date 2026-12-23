@@ -21,7 +21,6 @@ import {
   RefreshIcon,
   TruckIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type { AdminOrderDetailDto } from '@/shared/types';
 import {
   ALLOWED_NEXT_ORDER_STATUSES,
@@ -433,9 +432,6 @@ const OrderSnapshotColumn = memo(function OrderSnapshotColumn({
 
 export function OrderDetailPage() {
   const { id = 'demo-order' } = useParams();
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
-
   const detailKey = adminQueryKeys.orderDetail(id);
   const isKnownDemoRoute = !UUID_REGEX.test(id);
   const fallbackOrder = PREVIEW_ORDER_DETAILS[id] ?? PREVIEW_ORDER_DETAILS['demo-order'];
@@ -448,14 +444,11 @@ export function OrderDetailPage() {
   );
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isUsingPreview, setIsUsingPreview] = useState(
-    isKnownDemoRoute || (!initialCache && isPreviewAuth),
+    isKnownDemoRoute,
   );
   const [apiNotice, setApiNotice] = useState<string | null>(() => {
     if (isKnownDemoRoute) {
       return `Đang xem đơn hàng mẫu (${fallbackOrder.publicOrderCode}) để duyệt luồng thao tác.`;
-    }
-    if (!initialCache && isPreviewAuth) {
-      return `Chưa đăng nhập phiên quản trị — đang hiển thị đơn mẫu (${fallbackOrder.publicOrderCode}).`;
     }
     return null;
   });
@@ -469,15 +462,11 @@ export function OrderDetailPage() {
       const force = options?.force ?? false;
       const preview = PREVIEW_ORDER_DETAILS[id] ?? PREVIEW_ORDER_DETAILS['demo-order'];
 
-      if (!force && (isKnownDemoRoute || isPreviewAuth)) {
+      if (!force && isKnownDemoRoute) {
         setOrder(preview);
         setIsRefreshing(false);
         setIsUsingPreview(true);
-        setApiNotice(
-          isKnownDemoRoute
-            ? `Đang xem đơn hàng mẫu (${preview.publicOrderCode}) để duyệt luồng thao tác.`
-            : `Chưa đăng nhập phiên quản trị — đang hiển thị đơn mẫu (${preview.publicOrderCode}).`,
-        );
+        setApiNotice(`Đang xem đơn hàng mẫu (${preview.publicOrderCode}) để duyệt luồng thao tác.`);
         return;
       }
 
@@ -527,7 +516,7 @@ export function OrderDetailPage() {
         }
       }
     },
-    [isPreviewAuth, detailKey, id, isKnownDemoRoute],
+    [detailKey, id, isKnownDemoRoute],
   );
 
   useEffect(() => {

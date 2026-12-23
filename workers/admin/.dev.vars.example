@@ -1,0 +1,11 @@
+# Local development secrets for taman-admin (copy to .dev.vars; never commit .dev.vars)
+ENVIRONMENT=development
+ADMIN_SESSION_SECRET=dev-only-change-me-to-32-bytes-minimum-secret
+ADMIN_SEED_USERNAME=admin
+ADMIN_SEED_DISPLAY_NAME=Quản trị viên Tâm An
+ADMIN_SEED_PASSWORD=TamAnAdmin@Dev123
+NHANH_APP_ID=
+NHANH_BUSINESS_ID=
+NHANH_ACCESS_TOKEN=
+NHANH_SECRET_KEY=
+NHANH_DEPOT_ID=

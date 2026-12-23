@@ -25,6 +25,13 @@ body {
   min-height: 100vh;
 }
 
+.session-loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: var(--admin-ink-muted);
+}
+
 h1,
 h2,
 h3,

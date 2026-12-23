@@ -125,12 +125,16 @@ async function request<T>(
     ...options?.headers,
   };
 
-  let serializedBody: string | undefined;
+  let serializedBody: BodyInit | undefined;
   if ((method === 'POST' || method === 'PUT' || method === 'PATCH') && body !== undefined) {
-    if (!('Content-Type' in headers) && !('content-type' in headers)) {
-      headers['Content-Type'] = 'application/json';
+    if (body instanceof FormData) {
+      serializedBody = body;
+    } else {
+      if (!('Content-Type' in headers) && !('content-type' in headers)) {
+        headers['Content-Type'] = 'application/json';
+      }
+      serializedBody = JSON.stringify(body);
     }
-    serializedBody = JSON.stringify(body);
   }
 
   try {

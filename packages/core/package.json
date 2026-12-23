@@ -1,0 +1,32 @@
+{
+  "name": "@taman/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./http": "./src/http/index.ts",
+    "./db": "./src/db/index.ts",
+    "./seed": "./seed/index.ts",
+    "./domain": "./src/domain/index.ts",
+    "./integrations": "./src/integrations/index.ts",
+    "./security": "./src/security/index.ts",
+    "./storage": "./src/storage/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.41.0",
+    "hono": "^4.7.6",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^11.9.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.10.0",
+    "drizzle-kit": "^0.30.6"
+  }
+}

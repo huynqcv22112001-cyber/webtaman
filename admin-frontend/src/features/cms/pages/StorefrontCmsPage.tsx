@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   adminApi,
   adminQueryKeys,
@@ -21,7 +20,6 @@ import {
   RefreshIcon,
   TrashIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type { StorefrontContentDocument } from '@/shared/types';
 import { ImageFieldWithUpload } from '../components/ImageFieldWithUpload';
 import { PREVIEW_STOREFRONT_CONTENT } from '../data/defaultCmsData';
@@ -44,15 +42,12 @@ function moveItem<T>(list: T[], index: number, delta: -1 | 1): T[] {
 }
 
 export function StorefrontCmsPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
-
   const [activeTab, setActiveTab] = useState<CmsTabKey>('home');
   const [doc, setDoc] = useState<StorefrontContentDocument>(PREVIEW_STOREFRONT_CONTENT);
   const [updatedAtUtc, setUpdatedAtUtc] = useState<string>('');
-  const [isLoading, setIsLoading] = useState<boolean>(!isPreviewAuth);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSaving, setIsSaving] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(isPreviewAuth);
+  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{
     tone: 'success' | 'warning' | 'danger' | 'info';
     title: string;
@@ -60,13 +55,6 @@ export function StorefrontCmsPage() {
   } | null>(null);
 
   const loadContent = useCallback(async () => {
-    if (isPreviewAuth) {
-      setDoc(PREVIEW_STOREFRONT_CONTENT);
-      setIsUsingPreview(true);
-      setIsLoading(false);
-      return;
-    }
-
     setIsLoading(true);
     setFeedback(null);
     try {
@@ -80,15 +68,12 @@ export function StorefrontCmsPage() {
       setFeedback({
         tone: 'info',
         title: 'Đang hiển thị dữ liệu mẫu CMS',
-        detail:
-          error instanceof ApiError
-            ? `API phản hồi HTTP ${error.status || 'OFFLINE'}. Đăng nhập để lưu thay đổi vào cơ sở dữ liệu.`
-            : 'Chưa kết nối Store.Admin.Api.',
+        detail: error instanceof ApiError ? error.message : 'Không thể tải dữ liệu từ máy chủ.',
       });
     } finally {
       setIsLoading(false);
     }
-  }, [isPreviewAuth]);
+  }, []);
 
   useEffect(() => {
     void loadContent();
@@ -98,8 +83,8 @@ export function StorefrontCmsPage() {
     if (isUsingPreview) {
       setFeedback({
         tone: 'warning',
-        title: 'Cần đăng nhập quản trị để lưu',
-        detail: 'Hãy đăng nhập tại mục Đăng nhập quản trị để ghi thay đổi vào PostgreSQL.',
+        title: 'Chưa thể lưu thay đổi',
+        detail: 'Hãy tải lại dữ liệu từ máy chủ trước khi chỉnh sửa.',
       });
       return;
     }
@@ -127,7 +112,7 @@ export function StorefrontCmsPage() {
       setFeedback({
         tone: 'success',
         title: 'Đã lưu toàn bộ nội dung cửa hàng',
-        detail: 'Trang chủ (:5173), trang Nổi bật (/san-pham), hướng dẫn và quy tắc quà tặng đã được đồng bộ ngay.',
+        detail: 'Trang chủ cửa hàng, trang Nổi bật (/san-pham), hướng dẫn và quy tắc quà tặng đã được đồng bộ ngay.',
       });
     } catch (error: unknown) {
       setFeedback({
@@ -170,7 +155,7 @@ export function StorefrontCmsPage() {
             {isUsingPreview ? 'Chế độ xem khung' : 'Đồng bộ trực tiếp DB'}
           </Badge>
         }
-        subtitle="Thêm và chỉnh sửa toàn bộ nội dung trên http://localhost:5173/: Banner, bảo hành, bộ lọc nhu cầu, quy tắc tặng bơm tay, các bước hướng dẫn, đánh giá khách hàng, trang /san-pham, header/footer và nhãn chi tiết sản phẩm."
+        subtitle="Thêm và chỉnh sửa toàn bộ nội dung trên cửa hàng trực tuyến: Banner, bảo hành, bộ lọc nhu cầu, quy tắc tặng bơm tay, các bước hướng dẫn, đánh giá khách hàng, trang /san-pham, header/footer và nhãn chi tiết sản phẩm."
         actions={
           <>
             <Button
@@ -184,7 +169,7 @@ export function StorefrontCmsPage() {
             </Button>
             <a href={STOREFRONT_URL} target="_blank" rel="noopener noreferrer">
               <Button variant="secondary" size="md" rightIcon={<ExternalLinkIcon size={14} />}>
-                Xem trang chủ (:5173)
+                Xem trang chủ
               </Button>
             </a>
             <Button
@@ -207,11 +192,9 @@ export function StorefrontCmsPage() {
           description={feedback.detail}
           action={
             isUsingPreview ? (
-              <Link to="/dang-nhap">
-                <Button variant="secondary" size="sm">
-                  Đăng nhập
-                </Button>
-              </Link>
+              <Button variant="secondary" size="sm" onClick={() => void loadContent()}>
+                Thử tải lại
+              </Button>
             ) : undefined
           }
         />

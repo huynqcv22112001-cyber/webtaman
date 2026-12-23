@@ -18,11 +18,14 @@ import type {
   AdminProductDetailDto,
   AdminProductImageDto,
   AdminProductListResponse,
+  AdminProductReviewDto,
+  AdminProductReviewListResponse,
   AdminProductsQuery,
   AdminProductSummaryDto,
   AdminProfileDto,
   AdminReportsOverviewDto,
   AdminReportsQuery,
+  AdminReviewsQuery,
   AdminStorefrontContentDto,
   AdminWholesaleOrderListResponse,
   AdminWholesaleOverviewDto,
@@ -31,12 +34,15 @@ import type {
   AdminWholesaleTierDto,
   ConfirmOrderPackageRequest,
   ConfirmOrderPaymentRequest,
+  CreateAdminProductReviewRequest,
   CreateInventoryReceiptRequest,
   CreateNhanhWaybillRequest,
   CreateNhanhWaybillResponse,
   ReorderProductsRequest,
+  ReplyAdminProductReviewRequest,
   ShipmentDto,
   StorefrontContentDocument,
+  UpdateAdminProductReviewRequest,
   UpdateCodReconciliationRequest,
   UpdateOrderStatusRequest,
   UpdateProductImageRequest,
@@ -514,5 +520,60 @@ export const adminApi = {
       formData,
       options,
     );
+  },
+
+  // Product Reviews
+  listReviews(
+    query?: AdminReviewsQuery,
+    options?: HttpRequestOptions,
+  ): Promise<AdminProductReviewListResponse> {
+    const qs = buildQueryString({
+      productId: query?.productId,
+      status: query?.status && query.status !== 'all' ? query.status : undefined,
+      rating: query?.rating,
+      search: query?.search?.trim(),
+      page: query?.page,
+      pageSize: query?.pageSize,
+    });
+    return httpClient.get<AdminProductReviewListResponse>(`/api/admin/reviews${qs}`, options);
+  },
+
+  createReview(
+    payload: CreateAdminProductReviewRequest,
+    options?: HttpRequestOptions,
+  ): Promise<AdminProductReviewDto> {
+    return httpClient.post<AdminProductReviewDto, CreateAdminProductReviewRequest>(
+      '/api/admin/reviews',
+      payload,
+      options,
+    );
+  },
+
+  updateReview(
+    id: string,
+    payload: UpdateAdminProductReviewRequest,
+    options?: HttpRequestOptions,
+  ): Promise<AdminProductReviewDto> {
+    return httpClient.patch<AdminProductReviewDto, UpdateAdminProductReviewRequest>(
+      `/api/admin/reviews/${encodeURIComponent(id)}`,
+      payload,
+      options,
+    );
+  },
+
+  replyReview(
+    id: string,
+    payload: ReplyAdminProductReviewRequest,
+    options?: HttpRequestOptions,
+  ): Promise<AdminProductReviewDto> {
+    return httpClient.put<AdminProductReviewDto, ReplyAdminProductReviewRequest>(
+      `/api/admin/reviews/${encodeURIComponent(id)}/reply`,
+      payload,
+      options,
+    );
+  },
+
+  deleteReview(id: string, options?: HttpRequestOptions): Promise<void> {
+    return httpClient.delete<void>(`/api/admin/reviews/${encodeURIComponent(id)}`, options);
   },
 };

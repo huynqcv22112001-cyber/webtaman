@@ -23,7 +23,6 @@ import {
   ReportsIcon,
   StatCard,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type { AdminReportsOverviewDto } from '@/shared/types';
 import {
   formatDateShortVi,
@@ -127,8 +126,6 @@ const TOP_SKU_COLUMNS = [
 ];
 
 export function ReportsPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
   const defaultRange = useMemo(() => computePresetDates('30d'), []);
 
   const [preset, setPreset] = useState<RangePreset>('30d');
@@ -148,23 +145,12 @@ export function ReportsPage() {
 
   const [report, setReport] = useState<AdminReportsOverviewDto | null>(() => {
     if (initialCache) return initialCache.data;
-    if (isPreviewAuth) {
-      return { ...PREVIEW_REPORTS_OVERVIEW, ...defaultQuery };
-    }
     return null;
   });
-  const [hasLoaded, setHasLoaded] = useState<boolean>(
-    Boolean(initialCache) || isPreviewAuth,
-  );
+  const [hasLoaded, setHasLoaded] = useState<boolean>(Boolean(initialCache));
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(
-    !initialCache && isPreviewAuth,
-  );
-  const [apiNotice, setApiNotice] = useState<string | null>(() =>
-    !initialCache && isPreviewAuth
-      ? 'Đang hiển thị báo cáo khung mẫu (Preview).'
-      : null,
-  );
+  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(false);
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -175,15 +161,6 @@ export function ReportsPage() {
       const toUtc = `${toStr}T23:59:59+07:00`;
       const query = { fromUtc, toUtc };
       const queryKey = adminQueryKeys.reportsOverview(query);
-
-      if (!force && isPreviewAuth) {
-        setReport({ ...PREVIEW_REPORTS_OVERVIEW, fromUtc, toUtc });
-        setHasLoaded(true);
-        setIsRefreshing(false);
-        setIsUsingPreview(true);
-        setApiNotice('Đang hiển thị báo cáo khung mẫu (Preview).');
-        return;
-      }
 
       const cached = getCachedQuery<AdminReportsOverviewDto>(queryKey);
       if (!force && cached?.isFresh) {
@@ -239,7 +216,7 @@ export function ReportsPage() {
         }
       }
     },
-    [isPreviewAuth],
+    [],
   );
 
   useEffect(() => {

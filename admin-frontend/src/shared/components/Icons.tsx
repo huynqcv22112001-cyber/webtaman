@@ -19,6 +19,25 @@ function baseProps(size = 18, rest?: SVGProps<SVGSVGElement>): SVGProps<SVGSVGEl
   };
 }
 
+export function QrIcon({ size = 18, ...rest }: IconProps) {
+  return (
+    <svg {...baseProps(size, rest)}>
+      <rect x="3" y="3" width="6.5" height="6.5" rx="1" />
+      <rect x="14.5" y="3" width="6.5" height="6.5" rx="1" />
+      <rect x="3" y="14.5" width="6.5" height="6.5" rx="1" />
+      <path d="M14 14h3v3h4m-7 1v3m4 0h3m0-7v.1" />
+    </svg>
+  );
+}
+
+export function DownloadIcon({ size = 18, ...rest }: IconProps) {
+  return (
+    <svg {...baseProps(size, rest)}>
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+    </svg>
+  );
+}
+
 export function DashboardIcon({ size = 18, ...rest }: IconProps) {
   return (
     <svg {...baseProps(size, rest)}>

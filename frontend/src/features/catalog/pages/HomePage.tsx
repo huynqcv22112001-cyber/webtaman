@@ -7,6 +7,7 @@ import { useStorefrontContentDocument } from '@/features/content/storefrontConte
 import { trackProduct } from '@/features/marketing/meta';
 import { fetchProducts } from '../api/catalogApi';
 import { SuitableItemIcon } from '../components/SuitableItemIcons';
+import { formatSoldCount } from '../utils/formatSocialProof';
 import {
   COMBO_CURATED_IMAGE_BY_SKU,
   FALLBACK_CATALOG_PRODUCTS,
@@ -107,6 +108,33 @@ function AddToCartPillButton({
             ? `Thêm vào giỏ (${inCartQty})`
             : 'Thêm vào giỏ'}
     </button>
+  );
+}
+
+function CardSocialProof({ product }: { product: ProductSummaryDto }) {
+  const reviewCount = product.reviewCount ?? 0;
+  const soldCount = product.soldCount ?? 0;
+  if (reviewCount <= 0 && soldCount <= 0) {
+    return null;
+  }
+
+  return (
+    <div className={styles.cardSocialProof}>
+      {reviewCount > 0 ? (
+        <span className={styles.cardRating}>
+          <span className={styles.cardStar} aria-hidden="true">
+            ★
+          </span>
+          {(product.ratingAverage ?? 0).toFixed(1)}
+        </span>
+      ) : null}
+      {reviewCount > 0 && soldCount > 0 ? (
+        <span className={styles.cardSocialDot} aria-hidden="true">
+          ·
+        </span>
+      ) : null}
+      {soldCount > 0 ? <span>Đã bán {formatSoldCount(soldCount)}</span> : null}
+    </div>
   );
 }
 
@@ -212,6 +240,7 @@ function ComboCard({
         {pumpLine ? <p className={styles.comboPumpLine}>{pumpLine}</p> : null}
 
         <div className={styles.cardFooter}>
+          <CardSocialProof product={product} />
           <div className={styles.priceRow}>
             <span className={isPendingPrice ? styles.pricePending : styles.priceValue}>
               {formatCompactVnd(product.priceVnd)}
@@ -308,6 +337,7 @@ function SingleBagCard({
         ) : null}
 
         <div className={styles.cardFooter}>
+          <CardSocialProof product={product} />
           <div className={styles.priceRow}>
             <span className={isPendingPrice ? styles.pricePending : styles.priceValue}>
               {formatCompactVnd(product.priceVnd)}
@@ -831,6 +861,7 @@ export function HomePage() {
                     </h3>
 
                     <div className={styles.cardFooter}>
+                      <CardSocialProof product={live} />
                       <div className={styles.priceRow}>
                         <span className={isPendingPrice ? styles.pricePending : styles.priceValue}>
                           {formatCompactVnd(live.priceVnd)}

@@ -1037,3 +1037,7 @@
 .reviewGrid figure { margin:0; padding:12px; border:1px solid var(--color-border); border-radius:12px }
 .reviewGrid img { width:100%; aspect-ratio:4/3; object-fit:cover }
 .reviewGrid blockquote { margin:12px 0 }
+.cardSocialProof { display:flex; align-items:center; gap:5px; font-size:0.78125rem; color:#52675d; margin-bottom:2px; font-variant-numeric:tabular-nums }
+.cardRating { display:inline-flex; align-items:center; gap:2px; font-weight:700; color:#153528 }
+.cardStar { color:#f59e0b; font-size:0.84rem; line-height:1 }
+.cardSocialDot { color:#9eb2a6 }

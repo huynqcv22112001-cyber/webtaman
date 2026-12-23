@@ -1,47 +1,105 @@
 # Tâm An — StoreWeb & Admin Console
 
-Hệ thống bán lẻ túi hút chân không, combo và bơm của cửa hàng **Tâm An**, tách độc lập 2 cổng (**Cửa hàng** và **Quản trị viên**) cả Frontend lẫn Backend, dùng chung thư viện lõi `Store.Core` và cơ sở dữ liệu PostgreSQL 17.
+Hệ thống bán lẻ túi hút chân không, combo và bơm của cửa hàng **Tâm An**, tách độc lập 2 cổng (**Cửa hàng** và **Quản trị viên**) trên **Cloudflare Workers + Workers Static Assets + D1 + KV**, dùng chung lõi TypeScript `@taman/core`.
 
-Tài liệu thiết kế chi tiết: [THIET-KE-STOREWEB-TAM-AN.md](doc/THIET-KE-STOREWEB-TAM-AN.md).
+- **Storefront Production:** `https://baobitaman.asia` → Worker `taman-store` (`workers/store/`, gắn tài nguyên tĩnh `frontend/dist`)
+- **Admin Console Production:** `https://admin.baobitaman.asia` → Worker `taman-admin` (`workers/admin/`, gắn tài nguyên tĩnh `admin-frontend/dist`)
+- **Database & Media:** Cloudflare D1 `taman-db` · Workers KV `taman-media-kv` (`MEDIA_KV`)
 
-## Kiến trúc tổng quan & Bảng cổng chạy local
+Tài liệu thiết kế: [THIET-KE-STOREWEB-TAM-AN.md](doc/THIET-KE-STOREWEB-TAM-AN.md) · Runbook vận hành Cloudflare: [RUNBOOK-OPERATIONS-AND-R2.md](docs/cloudflare-migration/RUNBOOK-OPERATIONS-AND-R2.md).
 
-| Ứng dụng | Thư mục | Cổng local | Giao diện / Vai trò | File chạy nhanh |
+---
+
+## Khởi chạy local (Cloudflare Workers + 2 Frontend)
+
+### Bảng cổng local
+
+| Ứng dụng | Thư mục | Cổng local | Vai trò | Lệnh chạy |
 |---|---|---|---|---|
-| **Storefront FE** | `frontend/` | `http://localhost:5173` | Bán lẻ (nền ngà `#F7F8F3`, xanh lá `#184C3B`) | `run-fe.bat` |
-| **Storefront BE** | `backend/Store.Api/` | `http://localhost:5000` | Catalog, Cart Quote, Orders, Tracking | `run-be.bat` |
-| **Admin Console FE** | `admin-frontend/` | `http://localhost:5174` | Back-Office (sidebar tối `#0F172A`, nền `#F1F5F9`) | `run-admin-fe.bat` |
-| **Admin Console BE** | `backend/Store.Admin.Api/` | `http://localhost:5001` | Cookie Auth, Dashboard, Orders, Products, Reports | `run-admin-be.bat` |
-| **Shared Core** | `backend/Store.Core/` | — | Domain Entities/Rules, `StoreDbContext`, EF Migrations, Seeders | — |
-| **PostgreSQL 17** | `infra/` | `127.0.0.1:5432` | Database `taman` (Docker Compose) | xem [DEV-SETUP.md](docs/DEV-SETUP.md) |
+| **Storefront Worker** | `workers/store/` | `http://localhost:8787` | Catalog, Đánh giá sản phẩm, Cart Quote, Orders, Tracking, Webhooks, CMS, Sỉ, `/uploads/*` | `npm run dev:store` |
+| **Admin Worker** | `workers/admin/` | `http://localhost:8788` | Cookie Auth, Dashboard, Orders/Vận đơn, Inventory, Products, Duyệt đánh giá, CMS, Sỉ, `/uploads/*` | `npm run dev:admin` |
+| **Storefront FE** | `frontend/` | `http://localhost:5173` | Giao diện bán lẻ (mặc định proxy `/api` & `/uploads` → `:8787`) | `npm --prefix frontend run dev` hoặc `run-fe.bat` |
+| **Admin Console FE** | `admin-frontend/` | `http://localhost:5174` | Giao diện quản trị (mặc định proxy `/api` & `/uploads` → `:8788`) | `npm --prefix admin-frontend run dev` hoặc `run-admin-fe.bat` |
+| **Shared TypeScript Core** | `packages/core/` | — | Contracts (`@taman/core/contracts`), D1 Schema/Migrations, Domain Rules, Seeders, Integrations | `npm run test:core` |
+
+### Các bước chạy nhanh (PowerShell)
+
+1. **Cài đặt dependencies** (root monorepo + 2 frontend):
+   ```powershell
+   npm install
+   npm --prefix frontend install
+   npm --prefix admin-frontend install
+   ```
+
+2. **Tạo file biến môi trường local cho 2 Workers** (từ file mẫu):
+   ```powershell
+   Copy-Item workers/store/.dev.vars.example workers/store/.dev.vars
+   Copy-Item workers/admin/.dev.vars.example workers/admin/.dev.vars
+   ```
+
+3. **Áp dụng D1 migrations cục bộ** (dùng chung `--persist-to` để cả 2 Workers đọc/ghi cùng một D1 & KV local):
+   ```powershell
+   npx wrangler d1 migrations apply taman-db --local --config workers/store/wrangler.jsonc --persist-to .wrangler/shared-state
+   ```
+
+4. **Chạy 2 Workers ở 2 terminal riêng**:
+   ```powershell
+   # Terminal 1 — Storefront Worker (:8787)
+   npx wrangler dev --port 8787 --config workers/store/wrangler.jsonc --persist-to .wrangler/shared-state
+
+   # Terminal 2 — Admin Worker (:8788)
+   npx wrangler dev --port 8788 --config workers/admin/wrangler.jsonc --persist-to .wrangler/shared-state
+   ```
+   > Có thể dùng nhanh `npm run dev:store` và `npm run dev:admin` khi chỉ cần chạy độc lập từng Worker.
+
+5. **Chạy 2 Frontend** (Vite đã mặc định proxy `/api` và `/uploads` sang `:8787` / `:8788`):
+   ```powershell
+   # Terminal 3 — Storefront FE (:5173)
+   npm --prefix frontend run dev
+
+   # Terminal 4 — Admin Console FE (:5174)
+   npm --prefix admin-frontend run dev
+   ```
+
+---
+
+## Kiểm tra build, typecheck, test & deploy
+
+```powershell
+# Typecheck core + 2 Workers
+npm run typecheck
+
+# Chạy toàn bộ test (core + store worker + admin worker)
+npm run test
+
+# Build 2 Frontend (production — xem thêm biến môi trường trong RUNBOOK-OPERATIONS-AND-R2.md)
+npm run build:fe
+npm run build:admin-fe
+
+# Deploy 2 Workers lên Cloudflare
+npm run deploy:store
+npm run deploy:admin
+```
+
+---
 
 ## Cấu trúc thư mục
 
-- `frontend/` — Ứng dụng cửa hàng cho khách lẻ (`:5173`)
+- `packages/core/` — Lõi TypeScript dùng chung cho Workers và kiểu dữ liệu hợp đồng API (`@taman/core/contracts`) cho cả 2 Frontend
+  - `src/contracts/` — Enum & DTO dùng chung giữa Workers và Frontends
+  - `src/db/` & `migrations/` — Schema Drizzle + D1 SQLite migrations
+  - `src/domain/` — Quy tắc định giá, tồn kho BOM, vòng đời đơn hàng/vận đơn, đối soát COD, tổng hợp đánh giá
+  - `src/integrations/` — VietQR, PayOS, Nhanh.vn, Meta CAPI
+  - `src/security/` & `src/storage/` — Cookie auth, password hashing, KV media storage
+- `workers/store/` — Cloudflare Worker cho Storefront (`:8787`, production `baobitaman.asia`)
+- `workers/admin/` — Cloudflare Worker cho Admin Console (`:8788`, production `admin.baobitaman.asia`)
+- `frontend/` — Ứng dụng cửa hàng React cho khách lẻ (`:5173`)
   - `src/app/` — Định tuyến, Header/Footer bán lẻ, trang 404
-  - `src/features/{catalog,cart,checkout,tracking,content}/` — 7 màn hình luồng mua + 6 trang thông tin
-  - `src/shared/` — Design tokens bán lẻ, UI kit, HTTP client, kiểu dữ liệu API
-- `admin-frontend/` — Ứng dụng quản trị vận hành độc lập (`:5174`)
-  - `src/app/` — Layout sidebar tối back-office (`ConsoleLayout`), định tuyến quản trị
-  - `src/features/{auth,dashboard,orders,products,reports}/` — Đăng nhập split-screen, Tổng quan KPI, Quản lý & xử lý đơn, Quản lý sản phẩm/giá, Báo cáo
-  - `src/shared/` — Design tokens back-office, UI kit bảng/KPI, HTTP client (cookie auth)
-- `backend/` — Solution ASP.NET Core (.NET 10) [StoreWeb.sln](backend/StoreWeb.sln)
-  - `Store.Core/` — Domain, quy tắc tính giá/quà/phí giao/trạng thái, `StoreDbContext`, Migrations, Seeders, GlobalExceptionHandler
-  - `Store.Api/` — API cửa hàng (`:5000`)
-  - `Store.Admin.Api/` — API quản trị (`:5001`, Cookie Auth + policy `AdminOnly`)
-  - `Store.Api.Tests/` — Bộ test xUnit cho Domain, Storefront host, Admin host và kiểm tra tách biệt tuyến đường
-- `infra/` — `docker-compose.yml` cho PostgreSQL 17 và `.env.example`
-- `docs/` — Hướng dẫn khởi chạy và sao lưu/phục hồi ([DEV-SETUP.md](docs/DEV-SETUP.md))
-
-## Lệnh nhanh
-
-```powershell
-# Chạy từng dịch vụ bằng file .bat
-.\run-be.bat
-.\run-fe.bat
-.\run-admin-be.bat
-.\run-admin-fe.bat
-
-# Kiểm tra build & test toàn bộ
-dotnet test backend/StoreWeb.sln
-```
+  - `src/features/{catalog,cart,checkout,tracking,content,wholesale}/` — Màn hình mua hàng, đánh giá sản phẩm, tra cứu đơn, sỉ và trang thông tin
+  - `src/shared/` — Design tokens, UI kit, HTTP client, re-export hợp đồng kiểu từ `@taman/core/contracts`
+- `admin-frontend/` — Ứng dụng quản trị React (`:5174`)
+  - `src/app/` — Layout sidebar back-office (`ConsoleLayout`), định tuyến quản trị
+  - `src/features/{auth,dashboard,orders,products,combos,inventory,reviews,cms,wholesale,reports}/` — Đăng nhập, Tổng quan, Đơn hàng & Vận đơn, Sản phẩm & QR, Combo, Kho hàng, Đánh giá, CMS, Sỉ, Báo cáo
+  - `src/shared/` — Design tokens back-office, UI kit, HTTP client (cookie auth), re-export hợp đồng kiểu từ `@taman/core/contracts`
+  - `tests/` — Kiểm thử Playwright E2E cho đăng nhập Admin và QR sản phẩm
+- `docs/` — Runbook vận hành Cloudflare, tài liệu tính năng và ghi chú review

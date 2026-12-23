@@ -1,13 +1,21 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { trackProduct } from '@/features/marketing/meta';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/shared/api';
 import { Alert, Container } from '@/shared/components';
-import type { ComboComponentDto, ProductDetailDto, ProductType } from '@/shared/types';
+import type {
+  ComboComponentDto,
+  ProductDetailDto,
+  ProductReviewSummaryDto,
+  ProductType,
+} from '@/shared/types';
 import { useCart } from '@/features/cart';
 import { useStorefrontContentDocument } from '@/features/content/storefrontContent';
 import { fetchProductBySlug } from '../api/catalogApi';
+import { ProductReviewsSection } from '../components/ProductReviewsSection';
+import { StarRating } from '../components/StarRating';
 import { SuitableItemIcon } from '../components/SuitableItemIcons';
+import { formatSoldCount } from '../utils/formatSocialProof';
 import styles from './ProductDetailPage.module.css';
 
 const THUMBNAIL_SLOT_LABELS: Record<ProductType, readonly string[]> = {
@@ -131,12 +139,18 @@ function getRelatedHeading(type: ProductType): string {
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const [searchParams] = useSearchParams();
   const { items: cartItems, addItem } = useCart();
   const contentDoc = useStorefrontContentDocument();
   const detailCfg = contentDoc.productDetail;
   const giftThreshold = contentDoc.home.singleBagSection.giftThresholdSingleBags;
 
+  const initialOpenReviewForm = searchParams.get('writeReview') === '1';
+  const prefillOrderCode = searchParams.get('orderCode') ?? '';
+  const prefillPhone = searchParams.get('phone') ?? '';
+
   const [product, setProduct] = useState<ProductDetailDto | null>(null);
+  const [liveReviewSummary, setLiveReviewSummary] = useState<ProductReviewSummaryDto | null>(null);
   const viewed = useRef('');
   useEffect(() => {
     if (!product || viewed.current === product.sku) return;
@@ -186,6 +200,7 @@ export function ProductDetailPage() {
     setAddedFeedback(null);
     setBrokenUrls({});
     setActiveTab('suitable');
+    setLiveReviewSummary(null);
 
     fetchProductBySlug(safeSlug, controller.signal)
       .then((detail) => {
@@ -240,6 +255,30 @@ export function ProductDetailPage() {
       document.removeEventListener('visibilitychange', handleSync);
     };
   }, [safeSlug]);
+
+  const handleSummaryLoaded = useCallback((summary: ProductReviewSummaryDto) => {
+    setLiveReviewSummary(summary);
+  }, []);
+
+  const scrollToReviews = () => {
+    document.getElementById('danh-gia-san-pham')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
+
+  useEffect(() => {
+    if (!isLoading && product && initialOpenReviewForm) {
+      const timer = window.setTimeout(() => {
+        document.getElementById('danh-gia-san-pham')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [isLoading, product, initialOpenReviewForm]);
 
   const inCartQty = product
     ? (cartItems.find((i) => i.sku.toUpperCase() === product.sku.toUpperCase())?.quantity ?? 0)
@@ -406,6 +445,47 @@ export function ProductDetailPage() {
 
         <div className={styles.infoColumn}>
           <h1 className={styles.productTitle}>{product.name}</h1>
+
+          <div className={styles.socialProofBar} aria-label="Đánh giá và lượt đã bán">
+            <button
+              type="button"
+              className={styles.ratingTrigger}
+              onClick={scrollToReviews}
+              aria-label="Xem chi tiết đánh giá sản phẩm"
+            >
+              {(liveReviewSummary?.totalCount ?? product.reviewCount ?? 0) > 0 ? (
+                <>
+                  <span className={styles.ratingAvgText}>
+                    {(liveReviewSummary?.averageRating ?? product.ratingAverage ?? 0).toFixed(1)}
+                  </span>
+                  <StarRating
+                    value={liveReviewSummary?.averageRating ?? product.ratingAverage ?? 0}
+                    size={16}
+                  />
+                </>
+              ) : (
+                <span className={styles.noRatingText}>Chưa có đánh giá</span>
+              )}
+            </button>
+
+            <span className={styles.socialSep} aria-hidden="true" />
+
+            <button
+              type="button"
+              className={styles.reviewCountTrigger}
+              onClick={scrollToReviews}
+            >
+              <strong>{liveReviewSummary?.totalCount ?? product.reviewCount ?? 0}</strong>{' '}
+              <span>Đánh giá</span>
+            </button>
+
+            <span className={styles.socialSep} aria-hidden="true" />
+
+            <span className={styles.soldStat}>
+              <span>Đã bán</span>{' '}
+              <strong>{formatSoldCount(product.soldCount ?? 0)}</strong>
+            </span>
+          </div>
 
           {product.shortDescription ? (
             <p className={styles.shortDesc}>{product.shortDescription}</p>
@@ -639,6 +719,15 @@ export function ProductDetailPage() {
         </div>
       </section>
 
+      <ProductReviewsSection
+        productSlug={product.slug}
+        productName={product.name}
+        initialOpenForm={initialOpenReviewForm}
+        prefillOrderCode={prefillOrderCode}
+        prefillPhone={prefillPhone}
+        onSummaryLoaded={handleSummaryLoaded}
+      />
+
       {relatedProducts.length > 0 ? (
         <section className={styles.relatedSection} aria-labelledby="related-products-heading">
           <h2 id="related-products-heading" className={styles.relatedHeading}>
@@ -680,6 +769,27 @@ export function ProductDetailPage() {
                         {rel.name}
                       </Link>
                     </h3>
+
+                    {(rel.reviewCount ?? 0) > 0 || (rel.soldCount ?? 0) > 0 ? (
+                      <div className={styles.relatedSocialRow}>
+                        {(rel.reviewCount ?? 0) > 0 ? (
+                          <span className={styles.relatedRatingChip}>
+                            <span className={styles.relatedStarIcon} aria-hidden="true">
+                              ★
+                            </span>
+                            {(rel.ratingAverage ?? 0).toFixed(1)}
+                          </span>
+                        ) : null}
+                        {(rel.reviewCount ?? 0) > 0 && (rel.soldCount ?? 0) > 0 ? (
+                          <span className={styles.relatedSocialDot} aria-hidden="true">
+                            ·
+                          </span>
+                        ) : null}
+                        {(rel.soldCount ?? 0) > 0 ? (
+                          <span>Đã bán {formatSoldCount(rel.soldCount)}</span>
+                        ) : null}
+                      </div>
+                    ) : null}
 
                     <div className={styles.relatedFooter}>
                       <div className={styles.relatedPriceRow}>

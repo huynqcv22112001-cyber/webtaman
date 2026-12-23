@@ -1,5 +1,7 @@
+export type { HealthCheckResponse } from '@taman/core/contracts';
+
 /**
- * RFC 7807 Problem Details response returned by Store.Api on 4xx/5xx errors.
+ * RFC 7807 Problem Details response returned by Storefront API on 4xx/5xx errors.
  */
 export interface ProblemDetailsResponse {
   type?: string;
@@ -11,13 +13,4 @@ export interface ProblemDetailsResponse {
   traceId?: string;
   errors?: Record<string, string[]>;
   [key: string]: unknown;
-}
-
-/**
- * Response from GET /api/health/live and GET /api/health/ready.
- */
-export interface HealthCheckResponse {
-  status: string;
-  database?: string;
-  utcNow: string;
 }

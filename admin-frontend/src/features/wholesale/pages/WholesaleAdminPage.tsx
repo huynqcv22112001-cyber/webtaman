@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { adminApi, adminQueryKeys, ApiError, invalidateQueryKey } from '@/shared/api';
 import {
   Alert,
@@ -17,7 +16,6 @@ import {
   StatCard,
   TrashIcon,
 } from '@/shared/components';
-import { useAdminAuth } from '@/features/auth/store/AdminAuthContext';
 import type {
   AdminWholesaleOrderDto,
   AdminWholesaleOverviewDto,
@@ -77,16 +75,13 @@ function createEmptyProductForm(
 }
 
 export function WholesaleAdminPage() {
-  const { status: authStatus } = useAdminAuth();
-  const isPreviewAuth = authStatus === 'preview';
-
   const [activeTab, setActiveTab] = useState<WholesaleTabKey>('tiers');
   const [overview, setOverview] = useState<AdminWholesaleOverviewDto>(PREVIEW_WHOLESALE_OVERVIEW);
   const [orders, setOrders] = useState<AdminWholesaleOrderDto[]>([]);
   const [ordersLoaded, setOrdersLoaded] = useState(false);
 
-  const [isLoading, setIsLoading] = useState<boolean>(!isPreviewAuth);
-  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(isPreviewAuth);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isUsingPreview, setIsUsingPreview] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{
     tone: 'success' | 'warning' | 'danger' | 'info';
     title: string;
@@ -119,15 +114,6 @@ export function WholesaleAdminPage() {
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
 
   const loadOverview = useCallback(async () => {
-    if (isPreviewAuth) {
-      setOverview(PREVIEW_WHOLESALE_OVERVIEW);
-      const { updatedAtUtc: _, ...rest } = PREVIEW_WHOLESALE_OVERVIEW.settings;
-      setSettingsDraft(rest);
-      setIsUsingPreview(true);
-      setIsLoading(false);
-      return;
-    }
-
     setIsLoading(true);
     setFeedback(null);
     try {
@@ -142,18 +128,15 @@ export function WholesaleAdminPage() {
       setFeedback({
         tone: 'info',
         title: 'Đang hiển thị cấu hình sỉ mẫu',
-        detail:
-          error instanceof ApiError
-            ? `API phản hồi HTTP ${error.status || 'OFFLINE'}. Đăng nhập quản trị để chỉnh sửa mốc giỏ sỉ.`
-            : 'Chưa kết nối Store.Admin.Api.',
+        detail: error instanceof ApiError ? error.message : 'Không thể tải dữ liệu từ máy chủ.',
       });
     } finally {
       setIsLoading(false);
     }
-  }, [isPreviewAuth]);
+  }, []);
 
   const loadOrders = useCallback(async () => {
-    if (isPreviewAuth || isUsingPreview) {
+    if (isUsingPreview) {
       setOrders([]);
       setOrdersLoaded(true);
       return;
@@ -166,7 +149,7 @@ export function WholesaleAdminPage() {
       setOrders([]);
       setOrdersLoaded(true);
     }
-  }, [isPreviewAuth, isUsingPreview]);
+  }, [isUsingPreview]);
 
   useEffect(() => {
     void loadOverview();
@@ -239,8 +222,8 @@ export function WholesaleAdminPage() {
     if (isUsingPreview) {
       setFeedback({
         tone: 'warning',
-        title: 'Cần đăng nhập quản trị',
-        detail: 'Đăng nhập để lưu thay đổi mốc giỏ sỉ vào cơ sở dữ liệu.',
+        title: 'Chưa thể lưu thay đổi',
+        detail: 'Hãy tải lại dữ liệu từ máy chủ trước khi chỉnh sửa.',
       });
       return;
     }
@@ -356,8 +339,8 @@ export function WholesaleAdminPage() {
     if (isUsingPreview) {
       setFeedback({
         tone: 'warning',
-        title: 'Cần đăng nhập quản trị',
-        detail: 'Đăng nhập để thêm/sửa sản phẩm trong bảng giá sỉ.',
+        title: 'Chưa thể lưu thay đổi',
+        detail: 'Hãy tải lại dữ liệu từ máy chủ trước khi chỉnh sửa.',
       });
       return;
     }
@@ -437,8 +420,8 @@ export function WholesaleAdminPage() {
     if (isUsingPreview) {
       setFeedback({
         tone: 'warning',
-        title: 'Cần đăng nhập quản trị',
-        detail: 'Đăng nhập để lưu nội dung trang mua sỉ.',
+        title: 'Chưa thể lưu thay đổi',
+        detail: 'Hãy tải lại dữ liệu từ máy chủ trước khi chỉnh sửa.',
       });
       return;
     }
@@ -533,11 +516,9 @@ export function WholesaleAdminPage() {
           description={feedback.detail}
           action={
             isUsingPreview ? (
-              <Link to="/dang-nhap">
-                <Button variant="secondary" size="sm">
-                  Đăng nhập
-                </Button>
-              </Link>
+              <Button variant="secondary" size="sm" onClick={() => void loadOverview()}>
+                Thử tải lại
+              </Button>
             ) : undefined
           }
         />
